@@ -1,0 +1,4131 @@
+<!DOCTYPE html>
+<html>
+<header>
+	<title>Setimor</title>
+	<meta name="viewport" content="width=device-width,initial-scale=1.0,user-scalable=no" />
+	<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+	<link rel="stylesheet" href="https://lib.baomitu.com/element-ui/2.15.7/theme-chalk/index.min.css">
+        <href="https://lib.baomitu.com/element-ui/2.15.7/theme-chalk/index.min.css">
+        <script src="https://lib.baomitu.com/vue/2.6.0/vue.min.js"></script>
+        <script src="https://lib.baomitu.com/element-ui/2.15.7/index.js"></script>
+    <style>
+		*:not(input,checkbox,textarea) {
+		   -webkit-touch-callout: none;
+		   -webkit-user-select: none;
+		   user-select: none;
+		   outline: none;
+		   -webkit-tap-highlight-color: transparent;
+		}
+		* {
+			padding: 0;
+			margin: 0;
+		}
+		@font-face {
+		    font-family: UIFonts;
+		    src: url("https://fs-im-kefu.7moor-fs1.com/ly/4d2c3f00-7d4c-11e5-af15-41bf63ae4ea0/1733494877616/TXZT.ttf");
+		}
+		@font-face {
+		    font-family: 'jiemianyong';
+		    src: url("https://fs-im-kefu.7moor-fs1.com/ly/4d2c3f00-7d4c-11e5-af15-41bf63ae4ea0/1733494879677/jinbuz.ttf") format('truetype');
+		}
+		@font-face {
+		    font-family: 'huizhiyong';
+		    src: url('https://fs-im-kefu.7moor-fs1.com/ly/4d2c3f00-7d4c-11e5-af15-41bf63ae4ea0/1733494725257/AaWeiLaiHei95-2.ttf') format('truetype');
+		}
+		@font-face {
+		    font-family: 'infoyong';
+		    src: url('https://fs-im-kefu.7moor-fs1.com/ly/4d2c3f00-7d4c-11e5-af15-41bf63ae4ea0/1733494798480/FontsLab-FuGuShouJi-2.ttf') format('truetype');
+		}
+		body {
+		    font-family: UIFonts;
+		}
+
+		.ayimgui {
+			position: fixed;
+			width: 360px;
+			height: 320px;
+			top: calc(50% - 180px);
+			left: calc(50% - 180px);
+			z-index: 999;
+			background: rgba(255, 255, 255, .6);
+			/* border-radius: 8px; */
+			overflow: hidden;
+			-webkit-user-select: none;
+			-moz-user-select: none;
+			-ms-user-select: none;
+			user-select: none;
+		}
+
+		.onlyTitle {
+			height: 21px !important;
+		}
+
+		.ayimgui .aytitle {
+			padding: 0 5px;
+			font-size: 16px;
+			background-color: #409EFF;
+		}
+
+		.ayimgui .aytitle .titleClose {
+			position: absolute;
+			top: 4px;
+			right: 6px;
+			color: #000;
+		}
+
+		.ayimgui .aytitle .titleClose:hover {
+			color: #000;
+		}
+
+		.ayimgui .aybody {
+			padding: 15px;
+			height: calc(100% - 21px - 15px - 15px);
+			/*减去标题高度，减去上线padding高度*/
+			overflow: auto;
+			font-size: 14px;
+		}
+
+		.aytext {
+			width: 100%;
+			margin-bottom: 10px;
+			display: flex;
+			flex-direction: column;
+			justify-content: space-around;
+			color: #000;
+		}
+		.slider-container {
+		  display: flex;
+		  justify-content: center;
+		  align-items: center;
+		}
+		 
+		.centered-slider {
+		  width: 50%; /* 或者你需要的任何宽度 */
+		}
+		.el-switch .el-switch__core, .el-switch .el-switch__label {
+		  color: #000;
+		}
+		
+		.custom-input-color .el-input__inner {
+		  font-family: UIFonts;
+		  color: #333;
+		    border: 1px solid #d3dce6;
+		    border-radius: 4px;
+		}
+
+		.el-checkbox {
+			margin: 0px;
+		}
+
+		.el-checkbox__label {
+			color: #000;
+		}
+
+		.el-checkbox__input.is-checked+.el-checkbox__label {
+			color: #409EFF;
+		}
+
+		.el-checkbox__inner {
+			background-color: rgb(254, 254, 254);
+			border: 1px solid #d3dce6;
+		}
+		
+		.el-radio {
+			margin: 8px 0;
+		}
+
+		.el-radio__label {
+			color: #000;
+		}
+
+		.el-radio__input.is-checked+.el-radio__label {
+			color: #409EFF;
+		}
+
+		.el-radio__inner {
+			background-color: rgb(254, 254, 254);
+			border: 1px solid #d3dce6;
+		}
+
+		.el-radio__input.is-checked .el-radio__inner {
+			background-color: rgb(254, 254, 254);
+		}
+
+		.el-radio__inner::after {
+			width: 10px;
+			height: 10px;
+			background-color: rgb(58, 138, 247);
+		}
+
+		.onlySelect {
+			background-color: rgb(254, 254, 254);
+			border: none;
+		}
+
+		.onlySelect .el-select-dropdown__item {
+			color: #000;
+
+		}
+
+		.onlySelect .el-select-dropdown__item.hover,
+		.el-select-dropdown__item:hover:hover {
+			background-color: transparent;
+		}
+
+		.onlySelect .popper__arrow {
+			border-bottom-color: rgb(254, 254, 254) !important;
+		}
+
+		.onlySelect.el-popper[x-placement^=bottom] .popper__arrow::after {
+			border-bottom-color: rgb(8254, 254, 254) !important;
+		}
+
+		.el-select {
+			width: 100%;
+		}
+
+		.el-select .el-input {
+			background-color: rgb(254, 254, 254);
+		}
+
+		.el-select .el-input__suffix {
+			background-color: rgb(160, 196, 243);
+			color: #000;
+			right: 0;
+		}
+
+		.el-select .el-select__caret {
+			color: #000;
+		}
+
+		.el-select .el-input__inner {
+			background-color: transparent;
+			border: none;
+			color: #000;
+		}
+
+		.el-select .el-input .el-select__caret {
+			color: #000;
+		}
+
+		/* 解决ios下拉需要点两次 */
+		.el-scrollbar .el-scrollbar__bar {
+			opacity: 1 !important;
+		}
+
+		.el-button {
+			font-size: 14px;
+			padding: 5px 10px;
+			line-height: 14px;
+			color: #000;
+			background-color: #B8D1F2;
+		}
+
+		.el-button:hover {
+			opacity: .7;
+			color: #000;
+			background-color: #B8D1F2;
+		}
+
+		.el-button:focus,
+		.el-button:hover {
+			color: #000;
+			background-color: #B8D1F2;
+		}
+
+		.aycollapse {
+			width: 100%;
+			font-size: 14px;
+			background-color: rgb(177, 206, 240);
+			color: #000;
+		}
+
+		.aytab {
+			width: 100%;
+			height: 20px;
+			display: flex;
+			border-bottom: 2px solid rgb(200, 217, 233);
+		}
+
+		.aytab span {
+			padding: 0 5px;
+			height: 100%;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			background-color: rgb(189, 199, 208);
+			color: #000;
+			font-size: 14px;
+			font-weight: 500;
+			margin-left: 10px;
+			border-radius: 6px 6px 0 0;
+			cursor: pointer;
+		}
+		
+		.el-input input {
+			background-color: rgb(254, 254, 254);
+			border: none;
+			border-radius: 0px;
+		}
+</style>
+</header>
+<body>
+	<div id="app">
+		<div :class="!ifshow?'onlyTitle ayimgui':'ayimgui'" ref="menuMain">
+			<div class="aytitle" @touchstart="titleTouchStart" @touchmove="titleTouchMove">
+				<span class="title-age" style="margin-left:5px;">花落拉闸绘制-ESP&#160&#160&#160</span>
+				<span id="getfps">&#160</span>
+				<i class="titleClose el-icon el-icon-close" @click="closeimgui"></i>
+			</div>
+			<div class="aybody">
+				<div class="aytab">
+					<span @click="changeTab('one')"
+						:style="{background:tabValue==='one'?'#B1CEF0':'#BDC7D0'}">公告</span>
+					<span @click="changeTab('two')"
+						:style="{background:tabValue==='two'?'#B1CEF0':'#BDC7D0'}">绘图</span>
+					<span @click="changeTab('three')"
+						:style="{background:tabValue==='three'?'#B1CEF0':'#BDC7D0'}">参数</span>
+					<span @click="changeTab('four')"
+						:style="{background:tabValue==='four'?'#B1CEF0':'#BDC7D0'}">设置</span>
+				</div>
+
+				<div v-show="tabValue==='one'">
+					<br>
+						<div style="text-align: center; color:#000000 ;" id="GetTime">&#160</div>
+						<br>
+						<p id="GG1" style="margin-top: 5px; text-align: center; color:#d96138; font-size: 14px;">
+							本文件为公益绘制脚本</p>
+						<p id="GG2" style="text-align: center; color:#d96138; font-size: 14px;">
+							禁止用于圈钱销售</p>
+						<p id="GG3" style="text-align: center; color:#d96138; font-size: 14px;">
+							</p>
+						<p id="GG4" style="text-align: center; color:#d96138; font-size: 14px;">
+							</p>
+							<br>
+						<!--<p id="GG1" style="margin-top: 5px; text-align: center; color:#d96138; font-size: 14px;">
+							为防止倒卖免费资源圈钱行为采用永久设备授权制</p>
+						<p id="GG2" style="text-align: center; color:#d96138; font-size: 14px;">
+							如果您付费获得脚本请联系销售者退款</p>
+						<p id="GG3" style="text-align: center; color:#d96138; font-size: 14px;">
+							QQ群将在每个版本更新7天后限时开放申请加入</p>-->
+						<p id="QQgroup" style="margin-top: 5px; text-align: center; color:#0000ee ; font-size: 13px;">&#160</p>
+						<div style="margin-top: 5px; text-align: center; color:#fc0006 ;" id="upload"></div>
+							
+							<!--<div v-show="showOption">
+								<p id="ID">&#160</p>
+								<p style="text-align: center;  color:#880078 ;">授权相关说明</p>
+								<p style="text-align: center;  color:#880078 ;">新增用户统一授权收集随时关注群公告</p>
+								<p style="text-align: center;  color:#880078 ;">已授权用户使用填写授权的QQ联系我更换新授权码</p>
+								<p style="text-align: center;  color:#880078 ;">每月仅可更换一次</p>
+								<el-button style="margin-left: 126px;" onclick="fuzhi()">复制授权</el-button>
+							</div>-->
+					</div>
+
+				<div v-show="tabValue === 'two'">
+						<el-switch  v-model="isDraw" active-text="" inactive-text="人物绘制"></el-switch>
+						<p></p>
+						<el-checkbox v-model="isLine">射线</el-checkbox>
+						<el-checkbox v-model="isxue">血量</el-checkbox>
+						<el-checkbox v-model="isBox">方框</el-checkbox>
+						<el-checkbox v-model="isInfo">信息</el-checkbox>
+						<el-checkbox v-model="isBackenemies">背敌</el-checkbox>
+						<p></p>
+						<el-checkbox v-model="isDis">距离</el-checkbox>
+						<el-checkbox v-model="ishold">手持</el-checkbox>
+						<el-checkbox v-model="isBone">骨骼</el-checkbox>
+						<el-checkbox v-model="isBoom2">手雷</el-checkbox>
+						<el-checkbox v-model="isleida">雷达</el-checkbox>
+						<p></p>
+						<br>
+						<el-switch  v-model="ismaterial" active-text="" inactive-text="物资绘制"></el-switch>
+						<p></p>
+						<el-checkbox v-model="checkwuziList.zhongyaolei">稀有</el-checkbox>
+						<el-checkbox v-model="checkwuziList.nenglianglei">能量</el-checkbox>
+						<el-checkbox v-model="checkwuziList.yaopinlei">药品</el-checkbox>
+						<el-checkbox v-model="checkwuziList.Armor">防具</el-checkbox>
+						<el-checkbox v-model="checkwuziList.Sight">瞄具</el-checkbox>
+						<el-checkbox v-model="checkwuziList.kongtoulei">空投枪</el-checkbox>
+						<el-checkbox v-model="checkwuziList.boooom">迫击炮</el-checkbox>
+						<el-checkbox v-model="iskanbox">盒子</el-checkbox>
+						<el-checkbox v-model="checkwuziList.iszdywp">自定义物资</el-checkbox>
+						<p></p>
+						<el-input v-model="iszidy1" placeholder="6位数字ID" @input="handleInput" style="width:30%" class="custom-input-color" size="10" ></el-input>
+						<el-input v-model="iszidy2" placeholder="6位数字ID" @input="handleInput" style="width:30%" class="custom-input-color" size="10" ></el-input>
+						<el-input v-model="iszidy3" placeholder="6位数字ID" @input="handleInput" style="width:30%" class="custom-input-color" size="10" ></el-input>
+						<p></p>
+						<br>
+						<el-switch  v-model="iszhaoche" active-text="" inactive-text="载具绘制"></el-switch>
+						<p></p>
+						<el-checkbox v-model="isjiaoche">轿车</el-checkbox>
+						<el-checkbox v-model="ismaer">马</el-checkbox>
+						<el-checkbox v-model="isfly">滑翔机</el-checkbox>
+						<el-checkbox v-model="isfzidycar">自定义载具</el-checkbox>
+						<p></p>
+						<el-input v-model="iszidycar" placeholder="6位数字ID" @input="handleInput" style="width:30%" class="custom-input-color" size="10" ></el-input>
+						<!--<p>
+						<br>
+						<el-switch  v-model="iskanbox" active-text="" inactive-text="盒子绘制"></el-switch>
+						<p>
+						<el-checkbox v-model="isairbox">空投箱</el-checkbox>
+						<el-checkbox v-model="isdeadbox">盒子</el-checkbox>
+						<el-checkbox v-model="isdeadbox">含绘制物资变色</el-checkbox>-->
+					</div>
+
+				<div v-show="tabValue==='three'">
+					<span>绘制范围：{{ huizhijvli }}</span>
+					<el-slider v-model="huizhijvli" :min="1" :max="500" :show-tooltip="false" style="margin-left:10px; width: 95%;"></el-slider>
+					<span>骨骼范围：{{ gugefw }}</span>
+					<el-slider v-model="gugefw" :min="1" :max="500" :show-tooltip="false" style="margin-left:10px; width: 95%;"></el-slider>
+					<span>观透队标：{{ team }}</span>
+					<el-slider v-model="team" :min="0" :max="100" :show-tooltip="false" style="margin-left:10px; width: 95%;"></el-slider>
+					<span>人数位置：{{ renshuY }}</span>
+					<el-slider v-model="renshuY" :min="1" :max="100" :show-tooltip="false" style="margin-left:10px; width: 95%;"></el-slider>
+					<span>时间位置：{{ shijianY }}</span>
+					<el-slider v-model="shijianY" :min="1" :max="100" :show-tooltip="false" style="margin-left:10px; width: 95%;"></el-slider>
+					<span>线条调节：{{ xian }}</span>
+					<el-slider v-model="xian" :min="1" :max="10" :show-tooltip="false" style="margin-left:10px; width: 95%;"></el-slider>
+					<span>雷达X：{{ leidaX }}</span>
+					<el-slider v-model="leidaX" :min="1" :max="500" :show-tooltip="false" style="margin-left:10px; width: 95%;"></el-slider>
+					<span>雷达Y：{{ leidaY }}</span>
+					<el-slider v-model="leidaY" :min="1" :max="200" :show-tooltip="false" style="margin-left:10px; width: 95%;"></el-slider>
+					</div>
+				<div v-show="tabValue==='four'">
+					<div>隐藏图标&#160
+					<el-radio v-model="isYctubiao" @change="Ycang" label="2">隐藏&#160</el-radio>
+					<el-radio v-model="isYctubiao" @change="Ycang" label="1">显示</el-radio>
+					</div>
+					<div>绘制帧率&#160
+					<el-radio v-model="fps" @change="fpssz" label="30">60&#160</el-radio>
+					<el-radio v-model="fps" @change="fpssz" label="21">90&#160</el-radio>
+					<el-radio v-model="fps" @change="fpssz" label="16">120</el-radio>
+					</div>
+					<div>骨骼风格&#160
+					<el-radio v-model="guge" label="bg">半骨&#160</el-radio>
+					<el-radio v-model="guge" label="qg">全骨</el-radio>
+					</div>
+					<div>手持风格&#160
+					<el-radio v-model="tietu" label="1">贴图&#160</el-radio>
+					<el-radio v-model="tietu" label="2">文字</el-radio>
+					</div>
+					<div>物资风格&#160
+					<el-radio v-model="wuzitu" label="1">贴图&#160</el-radio>
+					<el-radio v-model="wuzitu" label="2">文字</el-radio>
+					</div>
+					<div>绘图风格&#160
+					<el-radio v-model="ishuizhi" label="2">霓虹&#160</el-radio>
+					<el-radio v-model="ishuizhi" label="4">矢量&#160</el-radio>
+					<el-radio v-model="ishuizhi" label="1">经典&#160</el-radio>
+					<el-radio v-model="ishuizhi" label="3">简洁</el-radio>
+					</div>
+					<div>方框风格&#160
+					<el-radio v-model="fangkuang" label="1">红色&#160</el-radio>
+					<el-radio v-model="fangkuang" label="3">蓝色&#160</el-radio>
+					<el-radio v-model="fangkuang" label="2">动态</el-radio>
+					</div>
+					<div>持雷提示&#160
+					<el-radio v-model="isshoule" label="1">关闭&#160</el-radio>
+					<el-radio v-model="isshoule" label="2">开启</el-radio>
+					</div>
+					<div>主播模式&#160
+					<el-radio v-model="isLive" @change="zhibo" label="2">关闭&#160</el-radio>
+					<el-radio v-model="isLive" @change="zhibo" label="1">开启</el-radio>
+					</div>
+					<div>时间显示&#160
+					<el-radio v-model="xianshitime" label="2">关闭&#160</el-radio>
+					<el-radio v-model="xianshitime" label="1">开启</el-radio>
+					</div>
+					<div>雷达大小&#160
+					<el-radio v-model="leida" label="1">大&#160</el-radio>
+					<el-radio v-model="leida" label="2">中&#160</el-radio>
+					<el-radio v-model="leida" label="3">小</el-radio>
+					</div>
+					<div>信息文字&#160
+					<el-radio v-model="wenzi" label="1" onclick="changeFont('Arial')">经典&#160</el-radio>
+					<el-radio v-model="wenzi" label="2" onclick="changeFont('infoyong')">美化</el-radio>
+					</div>
+					</div>
+		</div>
+	</div>
+	</div>
+	</body>
+		<!--<script src="https://hackuse.oss-cn-beijing.aliyuncs.com/py.js"></script>-->
+		<script>
+			var tta = '验证成功：';
+			var ttb = '验证失败：';
+			var ttc = '您的设备未授权，功能无效.';
+			var tth = '版本校验错误,请勿下载盗版.';
+			var ttd = '网络连接失败,检查H5GG网络权限.';
+			var tte = 'QQ群:';
+			var loginQQ = 528711194;
+			var offent = {
+				ver:'',//多功能版本
+				verjj:'夏日焕新',//精简版本
+				QQ:528711194,//QQ群
+				vernew:19,
+				vernewjj:18,
+			};
+			var offset = {
+				GW:0xE6DB878, //偏移封装
+						
+				Level:0x90,
+				world1:0xa0,
+				world2:0xa8,
+				HP:0xed8, //血量
+				HPMAX:0xee0, //最大血量
+				Speed:0xf38, //最大速度
+				uid:0xa68, //UID
+						
+				myself1:0x98, //自身偏移
+				myself2:0x88,
+				myself3:0x30,
+				myself4:0x580,
+				myselfarray:0x32a8, //自身数组头
+						
+				team:0xac0, //队伍
+				isdead:0xf58, //死亡判断
+				state:0x1538, //动作
+				zuobiaopoint:0x278, //坐标指针
+				mesh1:0x600, //骨骼
+				mesh2:0x1f0,
+				mesh3:0x7f8,
+				coordinate:0x200, //坐标
+				isAI:0xadc, //人机判断
+				name:0xa40, //名字
+				toward:0x1a0, //朝向
+				FOV:0x30, //FOV
+				cvi:0x18,
+						
+				camera:0x608, //相机
+				povaddr:0x1330,
+						
+				hand1:0x33f0, //手持一级偏移
+				hand2:0x20,
+				hand3:0xbd0,
+						
+				VehicleSkinID:0x1c7c, //载具
+				carassembly:0xac8, //载具组件
+				carhpmax:0x1ec, //载具最大耐久
+				carhp:0x1f0, //载具当前耐久
+				carfullmax:0x210, //载具最大油量
+				carfull:0x214, //载具当前油量
+				Engine:0xa8c, //载具引擎偏移
+						
+				item:0x690, //物资
+				PickUpDataList:0xc40, //盒子列表指针
+				airbox:0x628, //空投
+				airboxsx:0x618, //空投顺序
+				superAirbox:0x634, //超空
+				deadbox:0x630, //盒子偏移，取6位数
+						
+				GrenadePoint:0x73c, //手雷指针
+				GrenadeTime:0x5c8, //手雷爆炸半径
+				GameState:0x9b0, //对局时间指针
+				ReplicatedWorldTimeSeconds:0x5a4, //对局时间
+				ExplosionTime:0x81c, //手雷爆炸时间
+			};
+		var app = new Vue({
+			el: "#app",
+			data() {
+				return {
+					ifshow: true,
+					showOption: true,
+					tabValue: "one",
+					isDraw: true, //开关
+					isLive: '2', //过直播
+					isYctubiao: '1', //隐藏图标
+					isLine: false, //射线
+					isxue: true, //血条
+					isBox: true, //方框
+					isInfo: true, //名字
+					isBackenemies: true, //背敌
+					isDis: true, //距离
+					ishold: true, //手持
+					isBone: false, //骨骼
+					ismaterial: false, //物资开关
+					tietu: '2', //手持贴图
+					fangkuang: '1', //方框风格
+					ishuizhi: '2', //绘制风格
+					fps: '16', //绘制帧率
+					iszidy1: 'ID-1', //自定义ID
+					iszidy2: 'ID-2', //自定义ID
+					iszidy3: 'ID-3', //自定义ID
+					isfzidycar: false, //自定义载具
+					iszidycar: 'ID', //自定义ID
+					wuzitu: '2', //物资贴图
+					huizhijvli: 400, //绘制距离
+					gugefw: 100, //骨骼范围
+					guge: 'qg', //骨骼风格
+					isshoule: '2', //拔雷提示
+					xian: 2, //线条粗细
+					isBoom2: true, //手雷
+					iskanbox: false, //透盒
+					isairbox: false, //空投
+					isdeadbox: true, //高级盒子
+					isdeadboxall: true, //全部盒子
+					isleida: false, //雷达
+					leidaX: 230, //雷达x
+					leidaY: 30, //雷达y
+					leida: '2', //雷达大小
+					team: 0, //观透队标
+					wenzi: '2',//文字风格
+					renshuY: 35, //人数位置
+					shijianY: 20, //时间位置
+					xianshitime: '2', //时间显示
+					iszhaoche: false, //载具开关
+					isjiaoche: false, //轿车
+					ismaer: false, //马
+					isfly: false, //滑翔机
+					checkwuziList: {
+						kongtoulei: false,//空投类
+						nenglianglei: false,//能量类
+					    boooom: false,//独立
+						yaopinlei: false,//药品类
+						zhongyaolei: false,//稀有
+						Sight: false,//瞄具
+						Armor: false,//三级套
+						iszdywp: false,//自定义
+					},
+					carID: {
+					 3301: '蹦蹦车',
+					 3302: '吉普车',
+					 3303: '吉普车',
+					 3304: '吉普车',
+					 3305: '吉普车',
+					 3306: '轿车',
+					 3307: '迷你大巴',
+					 3308: '摩托车',
+					 3309: '三轮摩托',
+					 3311: '皮卡车',
+					 3312: '肌肉跑车',
+					 3313: '敞篷肌肉跑车',
+					 3314: '罗尼皮卡',
+					 3315: '踏板摩托',
+					 3321: '轻型雪地摩托',
+					 3322: '雪地越野车',
+					 3323: '三轮摩托',
+					 3324: '重型雪地摩托',
+					 3325: '船',
+					 3326: '冲锋艇',
+					 3329: '装甲车',
+					 3330: '飞行服',
+					 3334: '滑翔机',
+					 3335: '大脚车',
+					 3336: 'CoupeRB轿跑',
+					 3347: '自行车',
+					 3342: '全地形车',
+					 3348: '货车',
+					 3349: '敞篷跑车',
+					 3350: '马',
+					 3351: '拉力赛车',
+					 3353: '沙漠越野车',
+					},
+					ItemsID: { //手持和物资的映射数组，物资列表
+					 0: '👊',
+					 101001: 'AKM', 
+					 101002: 'M16', 
+					 101003: 'SCAR-L', 
+					 101004: 'M416', 
+					 101005: 'GROZA', 
+					 101006: 'AUG', 
+					 101007: 'QBZ', 
+					 101008: 'M762', 
+					 101009: 'Mk47', 
+					 101010: 'G36C', 
+					 101011: 'AC-VAL', 
+					 101012: '蜜獾', 
+					 101013: 'FAMAS', 
+					 101014: 'ACE32突击步枪',
+					 101016: 'ARX突击步枪',
+					 102001: 'UZI', 
+					 102002: 'UNP45', 
+					 102003: 'Vector', 
+					 102004: '汤姆逊', 
+					 102005: '野牛', 
+					 102007: 'MP5K', 
+					 102008: 'AKS-74U',
+					 102009: 'JS9冲锋枪',
+					 102105: 'P90', 
+					 103001: 'Kar98K', 
+					 103002: 'M24', 
+					 103003: 'AWM', 
+					 103004: 'SKS', 
+					 103005: 'VSS', 
+					 103006: 'Mini14', 
+					 103007: 'Mk14', 
+					 103008: 'Win94', 
+					 103009: 'SLR', 
+					 103010: 'QBU', 
+					 103011: '莫辛纳甘', 
+					 103012: 'AMR', 
+					 103013: 'M417', 
+					 103014: 'MK20-H', 
+					 103015: 'M200', 
+					 103016: 'SVD', 
+					 103017: 'M1加兰德射手步枪', 
+					 103100: 'MK12', 
+					 103901: 'Kar98K',
+					 103902: 'M24', 
+					 103903: 'AWM', 
+					 104001: 'S686', 
+					 104002: 'S1897', 
+					 104003: 'S12K', 
+					 104004: 'DBS', 
+					 104005: 'AA12-G',
+					 104100: 'SPAS-12', 
+					 105001: 'M249', 
+					 105002: 'DP-28', 
+					 105010: 'MG3', 
+					 105012: 'PKM', 
+					 105013: 'MG-36', 
+					 106001: 'P92', 
+					 106002: 'P1911', 
+					 106003: 'R1895', 
+					 106004: 'P18C', 
+					 106005: 'R45', 
+					 106006: '短管霰弹枪', 
+					 106007: '信号枪', 
+					 106008: '蝎式手枪', 
+					 106010: '沙漠之鹰', 
+					 106011: 'TMP-9', 
+					 106012: '双持巨蟒手枪', 
+					 106012: 'F57手枪', 
+					 106094: '召回信号枪', 
+					 107001: '十字弩', 
+					 107002: 'RPG-7', 
+					 107003: '防爆盾', 
+					 107007: '爆炸猎弓', 
+					 107010: '突击盾牌', 
+					 107006: '战术弩',
+					 107007: '爆炸猎弓',
+					 107008: '燃点复合弓',
+					 107010: '突击盾牌',
+					 107100: 'M79短管榴弹枪',
+					 108001: '大砍刀', 
+					 108002: '撬棍', 
+					 108003: '镰刀', 
+					 108004: '平底锅', 
+					 602001: '震爆弹', 
+					 602002: '烟雾弹', 
+					 602003: '燃烧瓶', 
+					 602004: '手雷', 
+					 602075: '铝热剂', 
+					 107909: '轻型迫击炮',
+					 602069: '紧急呼救器', 
+					 603004: '燃料电池包', 
+					 604014: '自救类除颤器', 
+					 9807005: '火焰刀',
+					 9807006: '蝴蝶刀',
+					 9808001: 'P92手枪(破损)',
+					 9808002: 'P92手枪(修复)',
+					 9808003: 'P92手枪(完好)',
+					 9808008: 'P1911手枪(破损)',
+					 9808009: 'P1911手枪(修复)',
+					 9808010: 'P1911手枪(完好)',
+					 9808015: 'R1895手枪(破损)',
+					 9808016: 'R1895手枪(修复)',
+					 9808017: 'R1895手枪(完好)',
+					 9808022: 'P18C手枪(破损)',
+					 9808023: 'P18C手枪(修复)',
+					 9808024: 'P18C手枪(完好)',
+					 9808029: 'R45手枪(破损)',
+					 9808030: 'R45手枪(修复)',
+					 9808031: 'R45手枪(完好)',
+					 9808036: '短管霰弹枪(破损)',
+					 9808037: '短管霰弹枪(修复)',
+					 9808038: '短管霰弹枪(完好)',
+					 9808043: '蝎式手枪(修复)',
+					 9808044: '蝎式手枪(完好)',
+					 9808045: '蝎式手枪(改进)',
+					 9808046: '蝎式手枪(破损)',
+					 9808050: '沙漠之鹰手枪(修复)',
+					 9808051: '沙漠之鹰手枪(完好)',
+					 9808052: '沙漠之鹰手枪(改进)',
+					 9808053: '沙漠之鹰手枪(破损)',
+					 9808057: 'TMP-9手枪(修复)',
+					 9808058: 'TMP-9手枪(完好)',
+					 9808059: 'TMP-9手枪(改进)',
+					 9808060: '空投信号枪',
+					 9808063: '双持巨蟒手枪(修复)',
+					 9808064: '双持巨蟒手枪(完好)',
+					 9808065: '双持巨蟒手枪(改进)',
+					 9808061: 'TMP-9手枪(破损)',
+					 9809001: '十字弩(破损)',
+					 9809002: '十字弩(修复)',
+					 9809003: '十字弩(完好)',
+					 9809009: '爆炸猎弓',
+					 9809010: '爆炸猎弓',
+					 9810001: 'S686霰弹枪(破损)',
+					 9810002: 'S686霰弹枪(修复)',
+					 9810003: 'S686霰弹枪(完好)',
+					 9810008: 'S1897霰弹枪(破损)',
+					 9810009: 'S1897霰弹枪(修复)',
+					 9810010: 'S1897霰弹枪(完好)',
+					 9810015: 'S12K霰弹枪(精制)',
+					 9810016: 'S12K霰弹枪(修复)',
+					 9810017: 'S12K霰弹枪(完好)',
+					 9810018: 'S12K霰弹枪(改进)',
+					 9810022: 'DBS霰弹枪(修复)',
+					 9810023: 'DBS霰弹枪(完好)',
+					 9810024: 'DBS霰弹枪(改进)',
+					 9810025: 'DBS霰弹枪(精制)',
+					 9810029: 'SPAS-12霰弹枪(修复)',
+					 9810030: 'SPAS-12霰弹枪(完好)',
+					 9810031: 'SPAS-12霰弹枪(改进)',
+					 9810032: 'SPAS-12霰弹枪(精制)',
+					 9810036: 'AA12-G霰弹枪(修复)',
+					 9810037: 'AA12-G霰弹枪(完好)',
+					 9810038: 'AA12-G霰弹枪(改进)',
+					 9810041: 'AA12-G霰弹枪(精制)',
+					 9810043: 'AA12-G霰弹枪(雪隼)',
+					 9811001: 'UZI冲锋枪(破损)',
+					 9811002: 'UZI冲锋枪(修复)',
+					 9811003: 'UZI冲锋枪(完好)',
+					 9811004: 'UZI冲锋枪(改进)',
+					 9811005: 'UZI冲锋枪(精制)',
+					 9811008: 'UMP45冲锋枪(破损)',
+					 9811009: 'UMP45冲锋枪(修复)',
+					 9811010: 'UMP45冲锋枪(完好)',
+					 9811011: 'UMP45冲锋枪(改进)',
+					 9811015: 'Vector冲锋枪(卓越)',
+					 9811016: 'Vector冲锋枪(完好)',
+					 9811017: 'Vector冲锋枪(改进)',
+					 9811018: 'Vector冲锋枪(精制)',
+					 9811019: 'Vector冲锋枪(卓越)',
+					 9811020: 'Vector冲锋枪(黑鹰)',
+					 9811021: 'Vector冲锋枪(铁爪)',
+					 9811022: '汤姆逊冲锋枪(破损)',
+					 9811023: '汤姆逊冲锋枪(修复)',
+					 9811024: '汤姆逊冲锋枪(完好)',
+					 9811025: '汤姆逊冲锋枪(改进)',
+					 9811029: '野牛冲锋枪(破损)',
+					 9811030: '野牛冲锋枪(修复)',
+					 9811031: '野牛冲锋枪(完好)',
+					 9811036: 'MP5K冲锋枪(卓越)',
+					 9811037: 'MP5K冲锋枪(完好)',
+					 9811038: 'MP5K冲锋枪(改进)',
+					 9811039: 'MP5K冲锋枪(精制)',
+					 9811040: 'MP5K冲锋枪(卓越)',
+					 9811041: 'MP5K冲锋枪(黑鹰)',
+					 9811042: 'MP5K冲锋枪(铁爪)',
+					 9811043: 'AKS-74U冲锋枪(卓越)',
+					 9811044: 'AKS-74U冲锋枪(完好)',
+					 9811045: 'AKS-74U冲锋枪(改进)',
+					 9811046: 'AKS-74U冲锋枪(精制)',
+					 9811047: 'AKS-74U冲锋枪(卓越)',
+					 9811048: 'AKS-74U冲锋枪(铁爪)',
+					 9811049: 'AKS-74U冲锋枪(黑鹰)',
+					 9811050: 'P90冲锋枪(卓越)',
+					 9811051: 'P90冲锋枪(完好)',
+					 9811052: 'P90冲锋枪(改进)',
+					 9811053: 'P90冲锋枪(精制)',
+					 9811054: 'P90冲锋枪(卓越)',
+					 9811055: 'P90冲锋枪(黑鹰)',
+					 9811056: 'P90冲锋枪(铁爪)',
+					 9812002: 'AKM突击步枪(卓越)',
+					 9812003: 'AKM突击步枪(完好)',
+					 9812004: 'AKM突击步枪(改进)',
+					 9812005: 'AKM突击步枪(精制)',
+					 9812006: 'AKM突击步枪(卓越)',
+					 9812007: 'AKM突击步枪(黑鹰)',
+					 9812008: 'AKM突击步枪(铁爪)',
+					 9812009: 'M16A4突击步枪(破损)',
+					 9812010: 'M16A4突击步枪(修复)',
+					 9812011: 'M16A4突击步枪(完好)',
+					 9812012: 'M16A4突击步枪(改进)',
+					 9812015: 'SCAR-L突击步枪(卓越)',
+					 9812016: 'SCAR-L突击步枪(完好)',
+					 9812017: 'SCAR-L突击步枪(改进)',
+					 9812018: 'SCAR-L突击步枪(精制)',
+					 9812019: 'SCAR-L突击步枪(卓越)',
+					 9812020: 'SCAR-L突击步枪(黑鹰)',
+					 9812021: 'SCAR-L突击步枪(铁爪)',
+					 9812022: 'M416突击步枪(铁爪)',
+					 9812023: 'M416突击步枪(卓越)',
+					 9812024: 'M416突击步枪(完好)',
+					 9812025: 'M416突击步枪(改进)',
+					 9812026: 'M416突击步枪(精制)',
+					 9812027: 'M416突击步枪(卓越)',
+					 9812028: 'M416突击步枪(黑鹰)',
+					 9812029: 'GROZA突击步枪(卓越)',
+					 9812030: 'GROZA突击步枪(改进)',
+					 9812031: 'GROZA突击步枪(精制)',
+					 9812032: 'GROZA突击步枪(卓越)',
+					 9812033: 'GROZA突击步枪(黑鹰)',
+					 9812034: 'GROZA突击步枪(铁爪)',
+					 9812036: 'AUG突击步枪(卓越)',
+					 9812037: 'AUG突击步枪(改进)',
+					 9812038: 'AUG突击步枪(精制)',
+					 9812039: 'AUG突击步枪(卓越)',
+					 9812040: 'AUG突击步枪(黑鹰)',
+					 9812041: 'AUG突击步枪(铁爪)',
+					 9812043: 'QBZ突击步枪(卓越)',
+					 9812044: 'QBZ突击步枪(完好)',
+					 9812045: 'QBZ突击步枪(改进)',
+					 9812046: 'QBZ突击步枪(精制)',
+					 9812047: 'QBZ突击步枪(卓越)',
+					 9812048: 'QBZ突击步枪(黑鹰)',
+					 9812049: 'QBZ突击步枪(铁爪)',
+					 9812050: 'M762突击步枪(卓越)',
+					 9812051: 'M762突击步枪(完好)',
+					 9812052: 'M762突击步枪(改进)',
+					 9812053: 'M762突击步枪(精制)',
+					 9812054: 'M762突击步枪(卓越)',
+					 9812055: 'M762突击步枪(黑鹰)',
+					 9812056: 'M762突击步枪(铁爪)',
+					 9812057: 'Mk47突击步枪(破损)',
+					 9812058: 'Mk47突击步枪(修复)',
+					 9812059: 'Mk47突击步枪(完好)',
+					 9812060: 'Mk47突击步枪(改进)',
+					 9812064: 'G36C突击步枪(卓越)',
+					 9812065: 'G36C突击步枪(完好)',
+					 9812066: 'G36C突击步枪(改进)',
+					 9812067: 'G36C突击步枪(精制)',
+					 9812068: 'G36C突击步枪(卓越)',
+					 9812069: 'G36C突击步枪(黑鹰)',
+					 9812070: 'G36C突击步枪(铁爪)',
+					 9812071: 'AC-VAL突击步枪(破损)',
+					 9812072: 'AC-VAL突击步枪(修复)',
+					 9812073: 'AC-VAL突击步枪(完好)',
+					 9812074: 'AC-VAL突击步枪(改进)',
+					 9812078: '蜜獾突击步枪(卓越)',
+					 9812079: '蜜獾突击步枪(完好)',
+					 9812080: '蜜獾突击步枪(改进)',
+					 9812081: '蜜獾突击步枪(精制)',
+					 9812082: '蜜獾突击步枪(卓越)',
+					 9812083: '蜜獾突击步枪(黑鹰)',
+					 9812084: '蜜獾突击步枪(铁爪)',
+					 9812085: 'FAMAS突击步枪(卓越)',
+					 9812086: 'FAMAS突击步枪(完好)',
+					 9812087: 'FAMAS突击步枪(改进)',
+					 9812088: 'FAMAS突击步枪(精制)',
+					 9812089: 'FAMAS突击步枪(卓越)',
+					 9812090: 'FAMAS突击步枪(黑鹰)',
+					 9812091: 'FAMAS突击步枪(铁爪)',
+					 9812092: 'M416突击步枪·卡德尔',
+					 9813001: 'M249轻机枪(卓越)',
+					 9813002: 'M249轻机枪(改进)',
+					 9813003: 'M249轻机枪(精制)',
+					 9813004: 'M249轻机枪(卓越)',
+					 9813005: 'M249轻机枪(黑鹰)',
+					 9813006: 'M249轻机枪(铁爪)',
+					 9813008: 'DP-28轻机枪(破损)',
+					 9813009: 'DP-28轻机枪(修复)',
+					 9813010: 'DP-28轻机枪(完好)',
+					 9813022: 'MG3轻机枪(卓越)',
+					 9813023: 'MG3轻机枪(改进)',
+					 9813024: 'MG3轻机枪(精制)',
+					 9813025: 'MG3轻机枪(卓越)',
+					 9813026: 'MG3轻机枪(黑鹰)',
+					 9813027: 'MG3轻机枪(铁爪)',
+					 9813029: 'PKM轻机枪(卓越)',
+					 9813030: 'PKM轻机枪(改进)',
+					 9813031: 'PKM轻机枪(精制)',
+					 9813032: 'PKM轻机枪(卓越)',
+					 9813033: 'PKM轻机枪(黑鹰)',
+					 9813034: 'PKM轻机枪(铁爪)',
+					 9814001: 'Kar98K狙击枪(修复)',
+					 9814002: 'Kar98K狙击枪(完好)',
+					 9814003: 'Kar98K狙击枪(改进)',
+					 9814008: 'M24狙击枪(卓越)',
+					 9814009: 'M24狙击枪(完好)',
+					 9814010: 'M24狙击枪(改进)',
+					 9814011: 'M24狙击枪(精制)',
+					 9814012: 'M24狙击枪(卓越)',
+					 9814013: 'M24狙击枪(黑鹰)',
+					 9814014: 'M24狙击枪(铁爪)',
+					 9814015: 'AWM狙击枪(卓越)',
+					 9814016: 'AWM狙击枪(改进)',
+					 9814017: 'AWM狙击枪(精制)',
+					 9814018: 'AWM狙击枪(卓越)',
+					 9814019: 'AWM狙击枪(黑鹰)',
+					 9814020: 'AWM狙击枪(铁爪)',
+					 9814022: '莫辛纳甘狙击枪(破损)',
+					 9814023: '莫辛纳甘狙击枪(修复)',
+					 9814024: '莫辛纳甘狙击枪(完好)',
+					 9814029: 'Win94狙击枪(破损)',
+					 9814030: 'Win94狙击枪(修复)',
+					 9814031: 'Win94狙击枪(完好)',
+					 9814036: 'AMR狙击枪(卓越)',
+					 9814037: 'AMR狙击枪(改进)',
+					 9814038: 'AMR狙击枪(精制)',
+					 9814039: 'AMR狙击枪(卓越)',
+					 9814040: 'AMR狙击枪(黑鹰)',
+					 9814041: 'AMR狙击枪(铁爪)',
+					 9814043: 'M200狙击枪(卓越)',
+					 9814044: 'M200狙击枪(完好)',
+					 9814045: 'M200狙击枪(改进)',
+					 9814046: 'M200狙击枪(精制)',
+					 9814047: 'M200狙击枪(卓越)',
+					 9814048: 'M200狙击枪(黑鹰)',
+					 9814049: 'M200狙击枪(铁爪)',
+					 9814050: 'SVD狙击枪(改进)',
+					 9814051: 'SVD狙击枪(精制)',
+					 9814052: 'SVD狙击枪(卓越)',
+					 9814053: 'SVD狙击枪(卓越)',
+					 9815001: 'SKS射手步枪(卓越)',
+					 9815002: 'SKS射手步枪(完好)',
+					 9815003: 'SKS射手步枪(改进)',
+					 9815004: 'SKS射手步枪(精制)',
+					 9815005: 'SKS射手步枪(卓越)',
+					 9815006: 'SKS射手步枪(黑鹰)',
+					 9815007: 'SKS射手步枪(铁爪)',
+					 9815008: 'VSS射手步枪(破损)',
+					 9815009: 'VSS射手步枪(修复)',
+					 9815010: 'VSS射手步枪(完好)',
+					 9815015: 'Mini14射手步枪(破损)',
+					 9815016: 'Mini14射手步枪(修复)',
+					 9815017: 'Mini14射手步枪(完好)',
+					 9815018: 'Mini14射手步枪(改进)',
+					 9815022: 'Mk14射手步枪(卓越)',
+					 9815023: 'Mk14射手步枪(完好)',
+					 9815024: 'Mk14射手步枪(改进)',
+					 9815025: 'Mk14射手步枪(精制)',
+					 9815026: 'Mk14射手步枪(卓越)',
+					 9815027: 'Mk14射手步枪(黑鹰)',
+					 9815028: 'Mk14射手步枪(铁爪)',
+					 9815029: 'SLR射手步枪(卓越)',
+					 9815030: 'SLR射手步枪(完好)',
+					 9815031: 'SLR射手步枪(改进)',
+					 9815032: 'SLR射手步枪(精制)',
+					 9815033: 'LR射手步枪(卓越)',
+					 9815034: 'SLR射手步枪(黑鹰)',
+					 9815035: 'SLR射手步枪(铁爪)',
+					 9815036: 'QBU射手步枪(破损)',
+					 9815037: 'QBU射手步枪(修复)',
+					 9815038: 'QBU射手步枪(完好)',
+					 9815039: 'QBU射手步枪(改进)',
+					 9815043: 'M417射手步枪(卓越)',
+					 9815044: 'M417射手步枪(完好)',
+					 9815045: 'M417射手步枪(改进)',
+					 9815046: 'M417射手步枪(精制)',
+					 9815047: 'M417射手步枪(卓越)',
+					 9815048: 'M417射手步枪(黑鹰)',
+					 9815049: 'M417射手步枪(铁爪)',
+					 9815050: 'MK20-H射手步枪(卓越)',
+					 9815051: 'MK20-H射手步枪(完好)',
+					 9815052: 'MK20-H射手步枪(改进)',
+					 9815053: 'MK20-H射手步枪(精制)',
+					 9815054: 'MK20-H射手步枪(卓越)',
+					 9815055: 'MK20-H射手步枪(黑鹰)',
+					 9815056: 'MK20-H射手步枪(铁爪)',
+					 9815064: 'MK12射手步枪(卓越)',
+					 9815065: 'MK12射手步枪(完好)',
+					 9815066: 'MK12射手步枪(改进)',
+					 9815067: 'MK12射手步枪(精制)',
+					 9815068: 'MK12射手步枪(卓越)',
+					 9815069: 'MK12射手步枪(黑鹰)',
+					 9815070: 'MK12射手步枪(铁爪)',
+					 9828001: '火箭筒',
+					 9825001: '震爆弹',
+					 9825002: '烟雾弹',
+					 9825003: '燃烧瓶',
+					 9825004: '手榴弹',
+					 9826001: '液氮地雷',
+					 9826002: '雷鸣地雷',
+					 9826004: '生命探测仪',
+					 9826005: '弹道追踪仪',
+					 9828008: '观察者',
+					 9828003: '突击盾牌',
+					 9828003: '闪光盾',
+					
+					 //枪口
+					 201001: '收束器',
+					 201002: '冲锋补偿',
+					 201003: '狙击补偿',
+					 201004: '冲锋消焰',
+					 201006: '冲锋消音',
+					 201007: '狙击消音',
+					 201005: '狙击消焰',
+					 201009: '步枪补偿',
+					 201010: '步枪消焰',
+					 201011: '步枪消音',
+					 					
+					 //握把
+					 202001: '直角',
+					 202002: '垂直',
+					 202004: '轻型',
+					 202007: '激光',
+					 					
+					 //倍镜
+					 203001: '红点',
+					 203002: '全息',
+					 203004: '四倍',
+					 203005: '八倍',
+					 203014: '三倍 ',
+					 203015: '六倍',
+					 203030: '战术瞄准镜',
+					 					
+					 //配件
+					 204004: '冲锋扩',
+					 204006: '冲锋快扩',
+					 204007: '狙击扩',
+					 204009: '狙击快扩',
+					 204011: '步枪扩',
+					 204013: '步枪快扩',
+					 204017: '装填器',
+					 					
+					 //枪托
+					 204014: '子弹带',
+					 205001: 'UZI枪托',
+					 205002: '步枪枪托',
+					 205003: '托腮板',
+					 205004: '箭袋',
+					 					
+					 //子弹
+					 301001: '9毫米',
+					 301002: '子弹-P90',
+					 302001: '7.62毫米',
+					 303001: '5.56毫米',
+					 304001: '12口径霰弹',
+					 305001: '.45口径子弹',
+					 306001: '子弹-AWM',
+					 306002: '子弹-AMR',
+					 306003: '子弹-M200',
+					 307001: '箭',
+					 307106: '炮弹-高爆',
+					 307107: '炮弹-毒气',
+					 307108: '炮弹-燃烧',
+					 308001: '信号弹',
+					 308005: '召回信号弹',
+					 					
+					 //头甲
+					 502002: '二级头',
+					 502005: '二级头',				
+					 503002: '二级甲',				
+					 501002: '二级包',
+					 501005: '二级包',				
+					 502003: '三级头',
+					 502008: '三级头',
+					 502006: '三级甲',
+					 503003: '三级甲',
+					 501003: '三级包',
+					 501006: '三级包',
+					 501009: '三级包',
+					 509024: '希克斯',                    
+					 					
+					 //药品
+					 603004: '油',
+					 601001: '饮料',
+					 601002: '肾上腺素',
+					 601003: '止痛药',
+					 601004: '绷带',
+					 601005: '急救包',
+					 601006: '医疗箱',
+					 601065: '冰茶',
+					 601074: '冰茶',
+					 602069: '伞包',
+					 604014: '自救器',				
+					 604043: '战术枪匣',
+					 604090: 'ADS',
+					 509025: '滑板',
+					 509026: '坤坤车',
+					 125: '空投',
+					 3347001: '自行车',
+					 604108: '密室钥匙',
+					},
+				}
+			},
+			mounted() {
+				this.setRect(360, 320);
+			},
+			methods: {
+				setRect(w, h, x = -1, y = -1) {
+					var boxW = w;
+					var boxH = h;
+
+					var ayMenu = this.$refs.menuMain;
+					ayMenu.style.width = `${boxW}px`;
+					ayMenu.style.height = `${boxH}px`;
+					if (x == -1) ayMenu.style.left = `calc(50% - ${boxW / 2}px)`;
+					if (y == -1) ayMenu.style.top = `calc(50% - ${boxH / 2}px)`;
+				},
+				titleTouchStart(event) {
+					this.touchStartX = parseInt(event.touches[0].clientX);
+					this.touchStartY = parseInt(event.touches[0].clientY);
+
+					var ayMenu = this.$refs.menuMain;
+					this.menuLastX = ayMenu.offsetLeft;
+					this.menuLastY = ayMenu.offsetTop;
+				},
+				titleTouchMove(event) {
+					event.preventDefault();
+					var distanceX = event.touches[0].clientX - this.touchStartX;
+					var distanceY = event.touches[0].clientY - this.touchStartY;
+
+					var ayMenu = this.$refs.menuMain;
+					ayMenu.style.left = this.menuLastX + distanceX + "px";
+					ayMenu.style.top = this.menuLastY + distanceY + "px";
+				},
+				//切换导航栏
+				changeTab(v) {
+					this.tabValue = v;
+				},
+				closeimgui() {
+					var menu = document.querySelector("#app");
+					menu.style.display = 'none';
+					setWindowTouch(false);
+				},
+				handleInput(event) {
+					  this.inputValue = event.target.value;
+					  return this.inputValue;
+				},
+				Ycang() {
+					if(window.Ycang == 1){
+						window.Ycang = 0;
+						setButtonImage('https://s21.ax1x.com/2025/08/10/pVde9qf.jpg');
+					} else {
+						window.Ycang = 1;
+						setButtonImage('http://m.qpic.cn/psc?/V132Gr5i3T7kAa/LiySpxowE0yeWXwBdXN*SXpYAo0iCHFe6cC1MCs0s1A7bTFlvEXtV5G29jYznZ6BJUHdWMSJJ5O8sp0GR0aI1XPTwBXeSHsNjxVITvZr8aI!/b&bo=PAA8AAAAAAADByI!&rf=viewer_4');
+					}
+				},
+				fpssz() {
+						clearInterval(window.drawTimer);
+						window.drawTimer = setInterval(function() {
+						if (app.isDraw) {
+							shadowDraw();
+							if (!window.fpscount) window.fpscount = 0;
+							if (!window.fpstime) window.fpstime = performance.now();
+							window.fpscount++;
+							if ((performance.now() - window.fpstime) > 2000) {
+								window.fps = window.fpscount;
+								window.fpstime = performance.now();
+								window.fpscount = 0;
+							}
+				 
+						} else {
+							clearCtx();
+						}
+					}, app.fps);
+				},
+				zhibo() {
+				if (window.zhibo1 == 1) {
+				  window.zhibo1 = 0;
+				  var hideView = h5gg.loadPlugin("ayHide", "h5gg_hideview.dylib");
+					setButtonImage('https://s21.ax1x.com/2025/08/10/pVde9qf.jpg');
+				
+				  hideView.changeHidden(0);
+				  var orig_setWindowTouch = setWindowTouch;
+				  setWindowTouch = function(isTouch) {
+				    var boolNum = isTouch ? 1 : 0;
+				    hideView.changeTouch(boolNum);
+				    orig_setWindowTouch(isTouch)
+				  }
+				} else {
+				  window.zhibo1 = 1;
+				  var hideView = h5gg.loadPlugin("ayHide", "h5gg_hideview.dylib");
+				  setButtonImage('https://s21.ax1x.com/2025/08/10/pVde9qf.jpg');//空白图片
+				  hideView.changeHidden(1);
+				  var orig_setWindowTouch = setWindowTouch;
+				  setWindowTouch = function(isTouch) {
+				    var boolNum = isTouch ? 1 : 0;
+				    hideView.changeTouch(boolNum);
+				    orig_setWindowTouch(isTouch)
+				  }
+				}
+				},
+			}
+		});
+		var message = document.getElementById('ID');
+		var message2 = document.getElementById('upload');
+		var message3 = document.getElementById('GG1');
+		var message4 = document.getElementById('GG2');
+		var message5 = document.getElementById('GG3');
+		var message6 = document.getElementById('QQgroup');
+		if (offent.vernew == 19) {
+		    message2.textContent = 'Ver:' + offent.ver;
+			message6.textContent = tte + loginQQ;
+			setButtonImage('https://s21.ax1x.com/2025/08/10/pVde9qf.jpg');
+			} else {
+		    //message2.textContent = '版本有更新';
+			//message3.textContent = '已发现新版本';
+			//message4.textContent = '最新版本为【' + offent.ver + '】';
+			//message5.textContent = '请注意更新以免失效';
+			message6.textContent = tte + loginQQ;
+			window.onload = () => alert("发现新版本【" + offent.ver + "】已更新，请到Q群" + loginQQ + "下载最新版本。");
+			setButtonImage('https://s21.ax1x.com/2025/08/10/pVde9qf.jpg');
+		};
+		Date.prototype.format = function (fmt) {
+			var o = {
+			    "y+": this.getFullYear, //年
+			    "M+": this.getMonth() + 1, //月份
+			    "d+": this.getDate(), //日
+			    "h+": this.getHours(), //小时
+			    "m+": this.getMinutes(), //分
+			    "s+": this.getSeconds() //秒
+			};
+			if (/(y+)/.test(fmt)) fmt = fmt.replace(RegExp.$1, (this.getFullYear() + "").substr(4 - RegExp.$1.length));
+			for (var k in o)
+			if (new RegExp("(" + k + ")").test(fmt)) fmt = fmt.replace(RegExp.$1, (RegExp.$1.length == 1) ? (o[k]) : (("00" + o[k]).substr(("" + o[k]).length)));
+			return fmt;
+		}
+		setInterval("document.getElementById('GetTime').innerHTML = (new Date()).format('yyyy-MM-dd hh:mm:ss');", 1000);
+		/*创建屏幕绘制图层*/
+	    document.body.addEventListener('touchstart', function() {});
+	    //设置不可拖动
+	    setWindowDrag(0, 0, 0, 0);
+	    //设置按照屏幕像素尺寸绘图(高清模式)
+	    var iosScale = window.devicePixelRatio;
+	
+	    var sWidth = 0; //屏幕宽
+	    var sHeight = 0; //屏幕高
+	    //创建画布，布满整个屏幕
+	    var canvasDom = document.createElement("canvas");
+	    document.body.appendChild(canvasDom);
+	    canvasDom.style.height = "100%";
+	    canvasDom.style.width = "100%";
+	    //获取窗口信息
+	    const layout = function() {
+	        //window.orientation是设备握持方向, 不是屏幕显示方向
+	        if (window.lastorientation == window.orientation) return;
+	        window.lastorientation = window.orientation;
+	        //window.screen中的宽高不会随着屏幕旋转更新(只会在初始化的时候固定)
+	        if (Math.abs(window.orientation) == 90) {
+	            //横屏模式
+	            setWindowRect(0, 0, window.screen.height, window.screen.width);
+	            canvasDom.width = window.screen.height * iosScale;
+	            canvasDom.height = window.screen.width * iosScale;
+	            sWidth = window.screen.height;
+	            sHeight = window.screen.width;
+	        } else {
+	            //竖屏模式
+	            setWindowRect(0, 0, window.screen.width, window.screen.height);
+	            canvasDom.height = window.screen.height * iosScale;
+	            canvasDom.width = window.screen.width * iosScale;
+	            sWidth = window.screen.width;
+	            sHeight = window.screen.height;
+	        }
+	    }
+	
+	    layout(); //设置旋转屏幕时自动调整布局和画布
+	    window.addEventListener("orientationchange", layout, false);
+	    //*设置自定义的悬浮按钮图标点击动作
+	    setButtonAction(function() {
+	        let menu = document.querySelector("#app");
+	        if (menu.style.display == 'none') {
+	            menu.style.display = 'block';
+	            //隐藏菜单之后, 设置触控穿透悬浮窗口
+	            setWindowTouch(true);
+	        } else {
+	            menu.style.display = 'none';
+	            //显示菜单之后, 设置触控不可穿透悬浮窗口
+	            setWindowTouch(false);
+	        }
+	    });
+	    var ctx = canvasDom.getContext('2d');
+	    setLineWidth(iosScale);
+	    var fontFamily = "Arial";
+		var fontFamily2 = "huizhiyong";
+		var fontFamily3 = "jiemianyong";
+		var currentFont = "infoyong";
+	    var cacheTimer = null;
+	    var drawTimer = null;
+	    var actorCache = [];
+	    var wupinCache = [];
+		var sboomsCache = [];
+		var findcarCache = [];
+		var deadboxCache = [];
+		var airboxCache = [];
+		var WatchID = [];
+		var baseAddr = Number(h5gg.getRangesList(0)[0].start);
+	    var GWorld = 0;
+		function addID(id) {
+		    if (!WatchID.includes(id)) { // 确保不重复添加
+		        WatchID.push(id);
+		    } 
+		}
+		function removeID(id) {
+		    var index = WatchID.indexOf(id);
+		    if (index !== -1) {
+		        WatchID.splice(index, 1);
+		    } 
+		}
+	    function drawCache() {
+	        if (isNull(GWorld)) return;
+	        var Level = readLong(GWorld + offset.Level);
+	        var ActorArray = readLong(Level + offset.world1);
+	        var ActorCount = readInt(Level + offset.world2);
+	        var tempArr = [];
+	        var wupintempArr = [];
+			var findcartempArr = [];
+			var sboomstempArr = [];
+			var deadboxtempArr = [];
+			var airboxtempArr = [];
+	        for (let i = 0; i < ActorCount; i++) {
+			var actor = readLong(ActorArray + i * 8);
+	        if (isNull(actor)) continue;
+			if (app.isDraw == true) {
+	        //if ((readInt(actor + offset.Speed) - 479.5 )< 0.001) {
+			if (readInt(actor + offset.uid) != 1) {
+	                tempArr.push(actor);
+	            }
+			actorCache = tempArr;
+			}
+			if (app.isBoom2 == true) {
+	        var sbooms = readInt(actor + offset.GrenadePoint); //手雷
+			if (sbooms == 602001 ||
+				sbooms == 602002 ||
+				sbooms == 602003 ||
+				sbooms == 602004 ||
+				sbooms == 602005 ||
+				sbooms == 604090 ||
+				sbooms == 602006) {
+				sboomstempArr.push(actor);
+			}
+			sboomsCache = sboomstempArr;
+			}
+			if (app.iszhaoche == true) {
+			var my_car = Math.floor(readInt(actor + offset.VehicleSkinID) / 1000); //载具
+			if (app.isfzidycar) {
+			if (my_car == app.iszidycar) {
+			     wupintempArr.push(actor);
+			}
+			}
+			if (app.isjiaoche) {
+			if (my_car == 3306) {
+				findcartempArr.push(actor);
+			}
+			}
+			if (app.ismaer) {
+			if (my_car == 3350) {
+				findcartempArr.push(actor);
+			}
+			}
+			if (app.isfly) {
+			if (my_car == 3334) {
+				findcartempArr.push(actor);
+			}
+			}
+	
+			findcarCache = findcartempArr;
+			}
+			if (app.iskanbox == true) {
+				let deadbox = readInt(actor + offset.deadbox);
+				let deadboxlist = readLong(actor + offset.PickUpDataList);
+				var TyOffset = 0x8;
+				let deadboxTZ = readInt(deadboxlist + TyOffset);
+			
+				let deadboxcount = readInt(actor + offset.PickUpDataList + 8);
+			
+				if (app.isdeadbox && (!isNaN(deadbox) && deadbox.toString().length === 6)) {
+					deadboxtempArr.push(actor);
+				} else if (
+					deadbox.toString().length !== 6 && deadboxcount>=1  && deadboxTZ==1) {
+					deadboxtempArr.push(actor);
+				}
+				deadboxCache = deadboxtempArr;
+			}
+			if (app.isairbox == true) {
+				let airbox = readInt(actor + offset.airbox); //空投偏移
+	        if (app.checkwuziList.kongtoulei == true && airbox == 125) {
+					airboxtempArr.push(actor);
+				}
+				airboxCache = airboxtempArr;
+			}
+			if (app.ismaterial == true) {
+			var DefineiDOffset = offset.item;
+			var TypeSpecificIDOffset = 0x4;
+			var wuzhiOffset = DefineiDOffset + TypeSpecificIDOffset;
+			var my_wuzhi = readInt(actor + wuzhiOffset);//物资
+			if (app.checkwuziList.iszdywp) {
+			    if (my_wuzhi == app.iszidy1 ||
+			        my_wuzhi == app.iszidy2 ||
+					my_wuzhi == app.iszidy3) {
+			         wupintempArr.push(actor);
+			     }
+			 }
+			if (app.checkwuziList.kongtoulei) {
+				if ( my_wuzhi == 101005 ||
+			         my_wuzhi == 301002 ||
+			         my_wuzhi == 306001 ||
+			         my_wuzhi == 306002 ||
+			         my_wuzhi == 306003 ||
+			         my_wuzhi == 101006 ||
+			         my_wuzhi == 101013 ||
+			         my_wuzhi == 102105 ||
+			         my_wuzhi == 103003 ||
+			         my_wuzhi == 103007 ||
+			         my_wuzhi == 103012 ||
+					 my_wuzhi == 103015 ||
+			         my_wuzhi == 104004 ||
+			         my_wuzhi == 103903 ||
+					 my_wuzhi == 103905 ||
+			         my_wuzhi == 105010 ||
+					 my_wuzhi == 107008 ||
+					 my_wuzhi == 105001) {
+			         wupintempArr.push(actor);
+			     }
+			}
+			if (app.checkwuziList.nenglianglei) {
+				if ( my_wuzhi == 601001 ||
+			         my_wuzhi == 601002 ||
+			         my_wuzhi == 601003 ||
+					 my_wuzhi == 601007 ||
+			         my_wuzhi == 601008 ||
+			         my_wuzhi == 601009) {
+			         wupintempArr.push(actor);
+			     }
+			}
+			if (app.checkwuziList.yaopinlei) {
+				if ( my_wuzhi == 601005 ||
+			         my_wuzhi == 601006 ||
+			         my_wuzhi == 601011 ||
+			         my_wuzhi == 601015 ||
+			         my_wuzhi == 601016) {
+			         wupintempArr.push(actor);
+			     }
+			}
+			if (app.checkwuziList.zhongyaolei) {
+				if (my_wuzhi == 604043 ||
+					my_wuzhi == 604090 ||
+					my_wuzhi == 106094 ||
+					my_wuzhi == 106007 ||
+					my_wuzhi == 604014 ||
+			        my_wuzhi == 308001 ||
+					my_wuzhi == 604108 ||
+			        my_wuzhi == 308005) {
+			         wupintempArr.push(actor);
+			     }
+			}
+			if (app.checkwuziList.Armor) {
+				if (my_wuzhi == 502003 ||
+					my_wuzhi == 502008 ||
+					my_wuzhi == 501003 ||
+					my_wuzhi == 501006 ||
+					my_wuzhi == 501009 ||
+					my_wuzhi == 503006 ||
+					my_wuzhi == 503003) {
+			         wupintempArr.push(actor);
+			     }
+			}
+			if (app.checkwuziList.Sight) {
+				if (my_wuzhi == 203014 ||
+					my_wuzhi == 203015 ||
+					my_wuzhi == 203005 ||
+					my_wuzhi == 203004 ||
+					my_wuzhi == 203030) {
+				     wupintempArr.push(actor);
+				 }
+			}
+			if (app.checkwuziList.boooom) {
+				if (my_wuzhi == 107909 ||
+					my_wuzhi == 203005 ||
+					my_wuzhi == 203004 ||
+					my_wuzhi == 203030) {
+			         wupintempArr.push(actor);
+			     }
+			}
+			wupinCache = wupintempArr;
+	  	}
+	}
+	}
+	
+	    function shadowDraw() {
+	        clearCtx();
+	        //世界地址
+	       GWorld = readLong(baseAddr + offset.GW);
+	       
+	       if (isNull(GWorld)) return;
+	       //获取自己
+	       var NetDriver = readLong(GWorld + offset.myself1); //NetDriver* NetDriver
+	       var ServerConnection = readLong(NetDriver + offset.myself2); //NetConnection* ServerConnection
+	       var localPlayerController = readLong(ServerConnection + offset.myself3); 
+		   var mySelf = readLong(localPlayerController + offset.myself4); //Pawn* Pawn;
+	       var STE = readLong(localPlayerController + offset.myselfarray);
+	       var teamCopy = readInt(STE + offset.team); //int TeamID
+	       var playerCameraManager = readLong(localPlayerController + offset.camera);
+	        if (isNull(playerCameraManager)) return;
+		   var povfull = 0x10;
+	       var povAddr = playerCameraManager + offset.povaddr + povfull;
+	       var camViewInfo = {
+	            Location: {
+	                X: readFloat(povAddr),
+	                Y: readFloat(povAddr + 4),
+	                Z: readFloat(povAddr + 8),
+	            },
+	            Rotation: {
+	                Pitch: readFloat(povAddr + offset.cvi),
+	                Yaw: readFloat(povAddr + offset.cvi + 4),
+	                Roll: readFloat(povAddr + offset.cvi + 8),
+	            },
+	            FOV: readFloat(povAddr + offset.FOV)
+	        }
+			//雷达，获取相机旋转视角
+			var camAngle = camViewInfo.Rotation.Yaw;
+			//一帧只计算一次，减少性能消耗
+	        var tempMatrix = RotatorToMatrix(camViewInfo.Rotation);
+	
+			if (app.isBoom2 == true) {
+			for (let i = 0; i < sboomsCache.length; i++) {
+						var sboomsactor = sboomsCache[i];
+						const sboomsXYZ = getWorldXYZ(sboomsactor);
+						const sbooms = Coordinateto2D(sboomsXYZ, camViewInfo, tempMatrix, 0);
+						const sboomsDis = get3DDis(sboomsXYZ, camViewInfo) - 3;
+						const sboomstime = readFloat(sboomsactor + offset.ExplosionTime);
+						const sboomsfanwei = readFloat(sboomsactor + offset.GrenadeTime);
+						const Grenadeid = readInt(sboomsactor + offset.GrenadePoint);
+						const Timebase = readLong(GWorld + offset.GameState);
+						const WorldTime = readFloat(Timebase + offset.ReplicatedWorldTimeSeconds);
+						const boomtime = parseInt(sboomstime - WorldTime);
+						if (Grenadeid == 602004 && sboomsfanwei <= 0 && sboomsDis < 100) {
+							drawText7(`${boomtime}秒`, sbooms.X, sbooms.Y + sbooms.K / 2 - 14, 12,"#f7c009",true);
+							drawText7(`${boomtime}秒`, sbooms.X, sbooms.Y + sbooms.K / 2 - 14, 12,"#0000f8",false);
+							drawTexttime("⚠手雷⚠", sbooms.X, sbooms.Y + sbooms.K / 2, 14, "red", false);
+							drawTexttime("⚠手雷⚠", sbooms.X, sbooms.Y + sbooms.K / 2, 14, "white", true);
+							drawText7(`${ sboomsDis}米`, sbooms.X, sbooms.Y + sbooms.K / 2 + 14, 12,"#f7c009",true);
+							drawText7(`${ sboomsDis}米`, sbooms.X, sbooms.Y + sbooms.K / 2 + 14, 12,"#0000f8",false);
+						}
+						if (Grenadeid == 602002) {
+							drawTexttime("⚠烟雾弹⚠", sbooms.X, sbooms.Y + sbooms.K / 2, 14, "red", false);
+							drawTexttime("⚠烟雾弹⚠", sbooms.X, sbooms.Y + sbooms.K / 2, 14, "white", true);
+							drawText7(`${ sboomsDis}米`, sbooms.X, sbooms.Y + sbooms.K / 2 + 14, 12,"#f7c009",true);
+							drawText7(`${ sboomsDis}米`, sbooms.X, sbooms.Y + sbooms.K / 2 + 14, 12,"#0000f8",false);
+						}
+						if (Grenadeid == 602075 && sboomsDis < 100) {
+							drawTexttime("⚠铝热剂⚠", sbooms.X, sbooms.Y + sbooms.K / 2, 14, "red", false);
+							drawTexttime("⚠铝热剂⚠", sbooms.X, sbooms.Y + sbooms.K / 2, 14, "white", true);
+							drawText7(`${ sboomsDis}米`, sbooms.X, sbooms.Y + sbooms.K / 2 + 14, 12,"#f7c009",true);
+							drawText7(`${ sboomsDis}米`, sbooms.X, sbooms.Y + sbooms.K / 2 + 14, 12,"#0000f8",false);
+						}
+						if (Grenadeid == 602009 && sboomsDis < 100) {
+							drawTexttime("⚠脉冲手雷⚠", sbooms.X, sbooms.Y + sbooms.K / 2, 14, "red", false);
+							drawTexttime("⚠脉冲手雷⚠", sbooms.X, sbooms.Y + sbooms.K / 2, 14, "white", true);
+							drawText7(`${ sboomsDis}米`, sbooms.X, sbooms.Y + sbooms.K / 2 + 14, 12,"#f7c009",true);
+							drawText7(`${ sboomsDis}米`, sbooms.X, sbooms.Y + sbooms.K / 2 + 14, 12,"#0000f8",false);
+						}
+						if (Grenadeid == 604090 && sboomsDis < 100) {
+							drawTexttime("⚠ADS⚠", sbooms.X, sbooms.Y + sbooms.K / 2, 14, "red", false);
+							drawTexttime("⚠ADS⚠", sbooms.X, sbooms.Y + sbooms.K / 2, 14, "white", true);
+							drawText7(`${ sboomsDis}米`, sbooms.X, sbooms.Y + sbooms.K / 2 + 14, 12,"#f7c009",true);
+							drawText7(`${ sboomsDis}米`, sbooms.X, sbooms.Y + sbooms.K / 2 + 14, 12,"#0000f8",false);
+						}
+					}
+			    }
+				  if (app.iszhaoche == true) {
+				  for (let i = 0; i < findcarCache.length; i++) {
+				  			const findcaractor = findcarCache[i];
+				  			const findcarXYZ = getWorldXYZ(findcaractor);
+				  			const findcar = Coordinateto2D(findcarXYZ, camViewInfo, tempMatrix);
+				  			const findcarDis = get3DDis(findcarXYZ, camViewInfo) - 4;
+							const my_car = Math.floor(readInt(findcaractor + offset.VehicleSkinID) / 1000);
+							const vehicleCommonComponent = readLong(findcaractor + offset.carassembly); 
+				  			const Engine = readInt(findcaractor + offset.Engine);
+							const vehicleHPMax = readFloat(vehicleCommonComponent + offset.carhpmax);
+				  			const vehicleHP = readFloat(vehicleCommonComponent + offset.carhp);
+				  			const cartHP = 100 * vehicleHP / vehicleHPMax;
+							const okcar = app.carID[my_car];
+				  				if (findcarDis > 5 && cartHP > 0 && Engine == 256) {
+				  				drawText7(okcar, findcar.X, findcar.Y + findcar.K / 2, 16, "red", true);
+				  				drawText7(okcar, findcar.X, findcar.Y + findcar.K / 2, 16, "white", false);
+								drawTexttime(findcarDis + "米", findcar.X, findcar.Y + findcar.K / 2 - 16, 14,"#f7c009",false);
+								drawTexttime(findcarDis + "米", findcar.X, findcar.Y + findcar.K / 2 - 16, 14,"#0000f8",true);
+				  			}
+						}
+					} 
+					if (app.ismaterial == true) {
+						for (let i = 0; i < wupinCache.length; i++) {
+							const wupinactor = wupinCache[i];
+							const wupinXYZ = getWorldXYZ(wupinactor);
+							const wupin = Coordinateto2D(wupinXYZ, camViewInfo, tempMatrix);
+							const wupinDis = get3DDis(wupinXYZ, camViewInfo) - 4;
+							const DefineiDOffset = offset.item;
+							const TypeSpecificIDOffset = 0x4;
+							const wuzhiOffset = DefineiDOffset + TypeSpecificIDOffset;
+							const my_wuzhi = readInt(wupinactor + wuzhiOffset);
+							const wuzi = app.ItemsID[my_wuzhi];
+							if (app.wuzitu == '2') {
+	                      drawText7("" + wuzi + "", wupin.X - 15, wupin.Y + wupin.K / 2, 16, "red", true);
+	                      drawText7("" + wuzi + "", wupin.X - 15, wupin.Y + wupin.K / 2, 16, "white", false);
+						  drawTexttime(wupinDis + "米", wupin.X - 15, wupin.Y + wupin.K / 2 - 16, 14, "#f7c009", false);
+						  drawTexttime(wupinDis + "米", wupin.X - 15, wupin.Y + wupin.K / 2 - 16, 14, "#0000f8", true);
+						} else if (app.wuzitu == '1') {
+			     	const img = new Image();
+			     	img.src = "https://imgcdn.gp.qq.com/images/replay/small/" + my_wuzhi + ".png"
+			     	circleImgTwo(img, wupin.X - 15, wupin.Y + wupin.K / 2, 40, 40);
+			     	}
+				}
+				if (app.checkwuziList.kongtoulei == true) {
+					addID(101005);
+					addID(301002);
+					addID(306001);
+					addID(306002);
+					addID(306003);
+					addID(101006);
+					addID(101013);
+					addID(102105);
+					addID(103003);
+					addID(103007);
+					addID(103012);
+					addID(103015);
+					addID(104004);
+					addID(103903);
+					addID(103905);
+					addID(105010);
+					addID(107008);
+					addID(105001);
+					} else if (app.checkwuziList.kongtoulei == false) {
+						removeID(101005);
+						removeID(301002);
+						removeID(306001);
+						removeID(306002);
+						removeID(306003);
+						removeID(101006);
+						removeID(101013);
+						removeID(102105);
+						removeID(103003);
+						removeID(103007);
+						removeID(103012);
+						removeID(103015);
+						removeID(104004);
+						removeID(103903);
+						removeID(103905);
+						removeID(105010);
+						removeID(107008);
+						removeID(105001);
+				}
+				if (app.checkwuziList.nenglianglei == true) {
+					addID(601001);
+					addID(601002);
+					addID(601003);
+					addID(601007);
+					addID(601008);
+					addID(601009);
+					} else if (app.checkwuziList.nenglianglei == false) {
+						removeID(601001);
+						removeID(601002);
+						removeID(601003);
+						removeID(601007);
+						removeID(601008);
+						removeID(601009);
+				}
+				if (app.checkwuziList.yaopinlei == true) {
+					addID(601005);
+					addID(601006);
+					addID(601011);
+					addID(601015);
+					addID(601016);
+					} else if (app.checkwuziList.yaopinlei == false) {
+						removeID(601005);
+						removeID(601006);
+						removeID(601011);
+						removeID(601015);
+						removeID(601016);
+				}
+				if (app.checkwuziList.zhongyaolei == true) {
+					addID(604043);
+					addID(604090);
+					addID(106094);
+					addID(106007);
+					addID(604014);
+					addID(308001);
+					addID(308005);
+					} else if (app.checkwuziList.zhongyaolei == false) {
+						removeID(604043);
+						removeID(604090);
+						removeID(106094);
+						removeID(106007);
+						removeID(604014);
+						removeID(308001);
+						removeID(308005);
+				}
+				if (app.checkwuziList.Armor == true) {
+					addID(502003);
+					addID(502003);
+					addID(502008);
+					addID(501003);
+					addID(501006);
+					addID(501009);
+					addID(503006);
+					addID(503003);
+					} else if (app.checkwuziList.Armor == false) {
+						removeID(502003);
+						removeID(502003);
+						removeID(502008);
+						removeID(501003);
+						removeID(501006);
+						removeID(501009);
+						removeID(503006);
+						removeID(503003);
+				}
+				if (app.checkwuziList.Sight == true) {
+					addID(203014);
+					addID(203015);
+					addID(203005);
+					addID(203004);
+					addID(203030);
+					} else if (app.checkwuziList.Sight == false) {
+						removeID(203014);
+						removeID(203015);
+						removeID(203005);
+						removeID(203004);
+						removeID(203030);
+				}
+				if (app.checkwuziList.boooom == true) {
+					addID(107909);
+					addID(203005);
+					addID(203004);
+					addID(203030);
+					} else if (app.checkwuziList.boooom == false) {
+						removeID(107909);
+						removeID(203005);
+						removeID(203004);
+						removeID(203030);
+				}
+				if (app.checkwuziList.iszdywp == true) {
+					addID(app.iszidy1);
+					addID(app.iszidy2);
+					addID(app.iszidy3);
+					} else if (app.checkwuziList.iszdywp == false) {
+						removeID(app.iszidy1);
+						removeID(app.iszidy2);
+						removeID(app.iszidy3);
+						}
+				if (app.iskanbox == true) {
+				    for (let i = 0; i < deadboxCache.length; i++) {
+				        var deadboxactor = deadboxCache[i];
+				        var deadboxXYZ = getWorldXYZ(deadboxactor);
+				        var deadbox = Coordinateto2D(deadboxXYZ, camViewInfo, tempMatrix);
+				        var deadboxDis = get3DDis(deadboxXYZ, camViewInfo);
+				        var drawnCount = 0; 
+				
+				        var PickUpDataList = readLong(deadboxactor + offset.PickUpDataList);
+				        var PickUpDataListCount = readInt(deadboxactor + offset.PickUpDataList + 8);
+				
+				        var shouldDrawBox = false;
+				
+				        if (PickUpDataListCount <= 100) {
+				            for (let a = 0; a < PickUpDataListCount; a++) {
+				                var ID = readInt(PickUpDataList + 0x4 + a * 0x38);
+				                var IDName = app.ItemsID[ID];
+				
+				                // 获取手持，当空手的时候才绘制盒内物资
+				                var m_weapon2 = readLong(STE + offset.hand1 + offset.hand2);
+				                var wuqiid2 = readInt(m_weapon2 + offset.hand3);
+				                var MyStatusOffsetp2 = readLong(STE + offset.state);
+				                if (MyStatusOffsetp2 == 0) continue;
+				                var MyStatusOffset2 = readInt(MyStatusOffsetp2);
+				                if (
+				                    IDName !== undefined &&
+				                    WatchID.includes(ID) &&
+				                    deadboxDis < 150 && (MyStatusOffset2 == 2097168 || MyStatusOffset2 == 4194320 || MyStatusOffset2 == 12582928 || wuqiid2 == 0)
+				                ) {
+				                    shouldDrawBox = true;
+				                    if (
+				                        (deadbox.X > sWidth / 2 - 50 && deadbox.X < sWidth / 2 + 50 &&
+				                        deadbox.Y > sHeight / 2 - 50 && deadbox.Y < sHeight / 2 + 50) ||
+				                        deadboxDis >= 50
+				                    ) {
+				                      drawText7(`${IDName}`, deadbox.X, deadbox.Y + deadbox.K / 2 - 10 - 10 * drawnCount, 10, "red", true );
+									  drawText7(`${IDName}`, deadbox.X, deadbox.Y + deadbox.K / 2 - 10 - 10 * drawnCount, 10, "white", false );
+				                        drawnCount++;
+				                    }
+				                }
+				            }
+				            if (shouldDrawBox && deadboxDis <= 50) {
+				               drawText7(`高级盒子-距离${deadboxDis}米`, deadbox.X, deadbox.Y + deadbox.K / 2, 12, "red", true);
+							   drawText7(`高级盒子-距离${deadboxDis}米`, deadbox.X, deadbox.Y + deadbox.K / 2, 12, "white", false);
+				            }
+				        }
+				        if (deadboxDis < 150 && !shouldDrawBox) {
+				            drawText7(`普通盒子-距离${deadboxDis}米`, deadbox.X, deadbox.Y + deadbox.K / 2, 12, "#0000f8", true);
+							drawText7(`普通盒子-距离${deadboxDis}米`, deadbox.X, deadbox.Y + deadbox.K / 2, 12, "#f7c009", false);
+				        }
+				    }
+				}
+				if (app.isairbox == true) {
+					for (let i = 0; i < airboxCache.length; i++) {
+						let kt = 0; //普通空投
+						let superCount = 0; //超级空投
+						const airboxactor = airboxCache[i];
+						const airboxXYZ = getWorldXYZ(airboxactor);
+						const airbox = Coordinateto2D(airboxXYZ, camViewInfo, tempMatrix);
+						const airboxDis = get3DDis(airboxXYZ, camViewInfo)-7;
+						const airboxsx = readInt(airboxactor + offset.airboxsx); //空投掉落顺序
+						const airboxid = readInt(airboxactor + offset.airbox);
+						const superairbox = readInt(airboxactor + offset.superAirbox); //超空
+						if (superairbox == 0) kt++;
+						if (superairbox == 1) superCount++;
+						if (superairbox == 0 && airboxDis >= 30) {
+						//const xuhao = airboxsx - superCount;
+							drawText7(`普通空投-距离${airboxDis}米`, airbox.X, airbox.Y + airbox.K / 2, 12, "#f7c009", true);
+							drawText7(`普通空投-距离${airboxDis}米`, airbox.X, airbox.Y + airbox.K / 2, 12, "#0000f8", true);
+						} else if (superairbox == 1 && airboxDis >= 30) {
+						//const xuhao = airboxsx - kt;
+							drawText7(`超级空投-距离${airboxDis}米`, airbox.X, airbox.Y + airbox.K / 2, 12, "red", true);
+							drawText7(`超级空投-距离${airboxDis}米`, airbox.X, airbox.Y + airbox.K / 2, 12, "white", true);
+						}
+					}
+				}
+			}
+	        var playerCout = 0;
+			var topEnemy = 0;
+			var ai = 0;
+	        for (let i = 0; i < actorCache.length; i++) {
+	            var actor = actorCache[i];
+	            if (mySelf == actor) continue;
+	
+	            //死亡判断 bDead	
+	            var bDead = readInt(actor + offset.isdead)
+	            if (bDead != 2) continue;
+	            var team = readInt(actor + offset.team);
+	            if (teamCopy == team || team == -1 || team == app.team) continue;
+	            var RoloXYZ = getWorldXYZ(actor);
+	            var Rolo = Coordinateto2D(RoloXYZ, camViewInfo, tempMatrix);
+	            var RoloDis = get3DDis(RoloXYZ, camViewInfo);
+	            var RoloName = getName(actor);
+	            var RoloXYZ = getWorldXYZ(actor);
+				//通过3D坐标还有相机矩阵转屏幕
+				var Rolo = Coordinateto2D(RoloXYZ, camViewInfo, tempMatrix, 80);
+				//通过相机 和 3D坐标计算距离 当然这只是一种方法 你在使用矩阵的时候 也可以用自己的XYZ 和 敌人的XYZ 去计算距离
+				var RoloDis = get3DDis(RoloXYZ, camViewInfo);
+	            var hp = readFloat(actor + offset.HP);
+				var hpmax = readFloat(actor + offset.HPMAX);
+				var renhp = 100 * hp / hpmax;
+				var Statuscache  = readLong(actor + offset.state); //PawnStateRepSyncData PawnStateRepSyncData
+				if (Statuscache == 0) continue;
+				var StatusOffset = readInt(Statuscache);
+				var rootComponent = readLong(actor + offset.zuobiaopoint); //SceneComponent* RootComponent
+				if (isNull(rootComponent)) continue;
+				var worldPos = {
+					X: readFloat(rootComponent + offset.coordinate),
+					Y: readFloat(rootComponent + (offset.coordinate + 4)),
+					Z: readFloat(rootComponent + (offset.coordinate + 8))
+				}
+				//计算距离
+					var distX = (worldPos.X - camViewInfo.Location.X) / 100;
+					var distY = (worldPos.Y - camViewInfo.Location.Y) / 100;
+					let distance = (distX * distX) + (distY * distY);
+					var distZ = (worldPos.Z - camViewInfo.Location.Z) / 100;
+					distance = Math.ceil(Math.sqrt((distZ * distZ) + distance));
+					//敌人yaw  单位：角度
+					var angleOffset = readFloat(actor + offset.toward);
+					//雷达获取敌人世界坐标
+					var wradPos = {
+						X: distX,
+						Y: distY,
+						dist: distance
+					};
+					var wAngle = (180.0 / Math.PI) * Math.atan2(wradPos.Y, wradPos.X); //雷达，角度相关
+	 				var Angle = camAngle - wAngle + 90; //雷达，角度相关
+	 				var towards = angleOffset - camAngle - 90; //雷达敌人视角朝向
+				//雷达获取敌人屏幕坐标
+				var radPos = {
+					X: wradPos.dist * Math.cos(Angle / 180.0 * Math.PI),
+					Y: wradPos.dist * Math.sin(Angle / 180.0 * Math.PI)
+				};
+				
+				var zb1 = {
+					X: worldPos.X,
+					Y: worldPos.Y,
+					Z: worldPos.Z + 80
+				};
+				
+				var zb2 = {
+					X: worldPos.X,
+					Y: worldPos.Y,
+					Z: worldPos.Z - 88.0
+				};
+						//顶部方框线
+						var fkzb1 = world2Screen(zb1, camViewInfo, tempMatrix);
+						//底部方框线
+						var fkzb2 = world2Screen(zb2, camViewInfo, tempMatrix);
+						//方框高，宽
+						var fkgao = (fkzb2.Y - fkzb1.Y);
+						var fkkuan = fkgao / 2;
+	
+	            //手持
+	            var my_weapon = readLong(actor + offset.hand1 + offset.hand2);
+	            var weaponid = readInt(my_weapon + offset.hand3);
+				var nameId = readLong(actor + offset.name);
+				if (nameId != 1) {
+					var bIsAI = Number(h5gg.getValue(actor + offset.isAI, "U8"));
+					if (!bIsAI && distZ > 100 && StatusOffset == 33554448 || StatusOffset == 33554449) topEnemy += 1;
+				}
+
+				/***************骨骼函数*******************/
+				//骨骼函数
+				var Mesh = readLong(actor + offset.mesh1); //SkeletalMeshComponent* Mesh
+				var human = Mesh + offset.mesh2;
+				var boneArray = readLong(Mesh + offset.mesh3);
+				var meshTrans = {
+					Rotation: {
+						x: readFloat(human),
+						y: readFloat(human + 4),
+						z: readFloat(human + 8),
+						w: readFloat(human + 12),
+					},
+					Translation: {
+						X: readFloat(human + 16),
+						Y: readFloat(human + 20),
+						Z: readFloat(human + 24),
+						W: readFloat(human + 28),
+					},
+					Scale3D: {
+						X: readFloat(human + 32),
+						Y: readFloat(human + 36),
+						Z: readFloat(human + 40),
+					},
+				}
+				var c2wMatrix = TransformToMatrix(meshTrans);
+				 
+				let bonetou = {
+					X: 0,
+					Y: 0
+				};
+				let bonebz = {
+					X: 0,
+					Y: 0
+				};
+				let bonezj = {
+					X: 0,
+					Y: 0
+				};
+				let boneyj = {
+					X: 0,
+					Y: 0
+				};
+				let bonezz = {
+					X: 0,
+					Y: 0
+				};
+				let boneyz = {
+					X: 0,
+					Y: 0
+				};
+				let bonezs = {
+					X: 0,
+					Y: 0
+				};
+				let boneys = {
+					X: 0,
+					Y: 0
+				};
+				let bonepg = {
+					X: 0,
+					Y: 0
+				};
+				let bonezp = {
+					X: 0,
+					Y: 0
+				};
+				let boneyp = {
+					X: 0,
+					Y: 0
+				};
+				let bonezx = {
+					X: 0,
+					Y: 0
+				};
+				let boneyx = {
+					X: 0,
+					Y: 0
+				};
+				let bonezjo = {
+					X: 0,
+					Y: 0
+				};
+				let boneyjo = {
+					X: 0,
+					Y: 0
+				};
+				 
+				if (app.isBone) {
+					//动态骨骼 超出屏幕不计算
+					if (distance <= app.gugefw && fkzb1.X > 0 && fkzb1.Y > 0 && fkzb1.X < sWidth && fkzb1.Y < sHeight) {
+						if (app.guge == 'qg') {
+							bonetou = getBoneWorldPos(boneArray + 6 * 48, c2wMatrix); //头
+							bonebz = getBoneWorldPos(boneArray + 5 * 48, c2wMatrix); //脖子
+							bonezj = getBoneWorldPos(boneArray + 12 * 48, c2wMatrix); //左肩
+							boneyj = getBoneWorldPos(boneArray + 34 * 48, c2wMatrix); //右肩
+							bonezz = getBoneWorldPos(boneArray + 13 * 48, c2wMatrix); //左肘
+							boneyz = getBoneWorldPos(boneArray + 35 * 48, c2wMatrix); //右肘
+							bonezs = getBoneWorldPos(boneArray + 14 * 48, c2wMatrix); //左手
+							boneys = getBoneWorldPos(boneArray + 36 * 48, c2wMatrix); //右手
+							bonepg = getBoneWorldPos(boneArray + 1 * 48, c2wMatrix); //骨盆
+							bonezx = getBoneWorldPos(boneArray + 57 * 48, c2wMatrix); //左膝盖
+							boneyx = getBoneWorldPos(boneArray + 61 * 48, c2wMatrix); //右膝盖
+							bonezjo = getBoneWorldPos(boneArray + 58 * 48, c2wMatrix); //左脚
+							boneyjo = getBoneWorldPos(boneArray + 62 * 48, c2wMatrix); //右脚
+						} else if (app.guge == 'bg') {
+							bonepg = getBoneWorldPos(boneArray + 1 * 48, c2wMatrix); //骨盆
+							bonezx = getBoneWorldPos(boneArray + 57 * 48, c2wMatrix); //左膝盖
+							boneyx = getBoneWorldPos(boneArray + 61 * 48, c2wMatrix); //右膝盖
+							bonezjo = getBoneWorldPos(boneArray + 58 * 48, c2wMatrix); //左脚
+							boneyjo = getBoneWorldPos(boneArray + 62 * 48, c2wMatrix); //右脚
+						}
+					}
+				}
+				let dtbonetou = world2Screen(bonetou, camViewInfo, tempMatrix); //头
+				let dtbonebz = world2Screen(bonebz, camViewInfo, tempMatrix); //脖子
+				let dtbonezj = world2Screen(bonezj, camViewInfo, tempMatrix); //左肩
+				let dtboneyj = world2Screen(boneyj, camViewInfo, tempMatrix); //右肩
+				let dtbonezz = world2Screen(bonezz, camViewInfo, tempMatrix); //左肘
+				let dtboneyz = world2Screen(boneyz, camViewInfo, tempMatrix); //右肘
+				let dtbonezs = world2Screen(bonezs, camViewInfo, tempMatrix); //左手
+				let dtboneys = world2Screen(boneys, camViewInfo, tempMatrix); //右手
+				let dtbonepg = world2Screen(bonepg, camViewInfo, tempMatrix); //骨盆
+				let dtbonezx = world2Screen(bonezx, camViewInfo, tempMatrix); //左膝盖
+				let dtboneyx = world2Screen(boneyx, camViewInfo, tempMatrix); //右膝盖
+				let dtbonezjo = world2Screen(bonezjo, camViewInfo, tempMatrix); //左脚
+				let dtboneyjo = world2Screen(boneyjo, camViewInfo, tempMatrix); //右脚
+				/***************动态骨骼*******************/
+				 
+				/***************动态3d框*******************/
+				if (app.isBox && app.fangkuang == '2') {
+					if (distance <= 100 && fkzb1.X > 0 && fkzb1.Y > 0 && fkzb1.X < sWidth && fkzb1.Y < sHeight) {
+						bonetou = getBoneWorldPos(boneArray + 6 * 48, c2wMatrix); //头	
+					}
+				}
+				let bonetou3d = world2Screen(bonetou, camViewInfo, tempMatrix); //头
+				var rwg = 88; //z
+				var rwk = 33; //x,y
+				var rwk2 = (Math.sqrt(2 * rwk * rwk));
+				 
+				//3d方框上
+				const zqs = {
+					X: worldPos.X + rwk2 * Math.cos((angleOffset + 135) * Math.PI / 180),
+					Y: worldPos.Y + rwk2 * Math.sin((angleOffset + 135) * Math.PI / 180),
+					Z: bonetou.Z + 16
+				}
+				const yqs = {
+					X: worldPos.X + rwk2 * Math.cos((angleOffset + 45) * Math.PI / 180),
+					Y: worldPos.Y + rwk2 * Math.sin((angleOffset + 45) * Math.PI / 180),
+					Z: bonetou.Z + 16
+				}
+				const zhs = {
+					X: worldPos.X + rwk2 * Math.cos((angleOffset + 225) * Math.PI / 180),
+					Y: worldPos.Y + rwk2 * Math.sin((angleOffset + 225) * Math.PI / 180),
+					Z: bonetou.Z + 16
+				}
+				const yhs = {
+					X: worldPos.X + rwk2 * Math.cos((angleOffset + 315) * Math.PI / 180),
+					Y: worldPos.Y + rwk2 * Math.sin((angleOffset + 315) * Math.PI / 180),
+					Z: bonetou.Z + 16
+				}
+				 
+				//3d方框下
+				const zqx = {
+					X: worldPos.X + rwk2 * Math.cos((angleOffset + 135) * Math.PI / 180),
+					Y: worldPos.Y + rwk2 * Math.sin((angleOffset + 135) * Math.PI / 180),
+					Z: worldPos.Z - rwg
+				}
+				const yqx = {
+					X: worldPos.X + rwk2 * Math.cos((angleOffset + 45) * Math.PI / 180),
+					Y: worldPos.Y + rwk2 * Math.sin((angleOffset + 45) * Math.PI / 180),
+					Z: worldPos.Z - rwg
+				}
+				const zhx = {
+					X: worldPos.X + rwk2 * Math.cos((angleOffset + 225) * Math.PI / 180),
+					Y: worldPos.Y + rwk2 * Math.sin((angleOffset + 225) * Math.PI / 180),
+					Z: worldPos.Z - rwg
+				}
+				const yhx = {
+					X: worldPos.X + rwk2 * Math.cos((angleOffset + 315) * Math.PI / 180),
+					Y: worldPos.Y + rwk2 * Math.sin((angleOffset + 315) * Math.PI / 180),
+					Z: worldPos.Z - rwg
+				}
+				//上
+				const zhs1 = world2Screen(zhs, camViewInfo, tempMatrix);
+				const yhs1 = world2Screen(yhs, camViewInfo, tempMatrix);
+				const zqs1 = world2Screen(zqs, camViewInfo, tempMatrix);
+				const yqs1 = world2Screen(yqs, camViewInfo, tempMatrix);
+				//下
+				const zhx1 = world2Screen(zhx, camViewInfo, tempMatrix);
+				const yhx1 = world2Screen(yhx, camViewInfo, tempMatrix);
+				const zqx1 = world2Screen(zqx, camViewInfo, tempMatrix);
+				const yqx1 = world2Screen(yqx, camViewInfo, tempMatrix);
+	            var actorInfo = {
+	                x: Rolo.X,
+	                y: Rolo.Y,
+	                w: Rolo.K,
+	                h: Rolo.G,
+					actions: StatusOffset,
+					w: fkkuan, //宽
+					h: fkgao, //高
+					hp: renhp, //生命值
+	                isAI: bIsAI,
+	                team: team,
+	                name: RoloName,
+					dis: distance, //距离
+	                weaponid: weaponid,
+					radx: radPos.X, //雷达x坐标
+					rady: radPos.Y, //雷达y坐标
+					towards: towards, //人物朝向
+					accamViewInfo: camViewInfo, //信息
+					actempMatrix: tempMatrix, //缓存
+					localPlayer: localPlayerController, //本人地址
+					distZ: distZ,//高度距离
+					toprenshu: topEnemy,
+					//3dx
+					zhsx: zhs1.X,
+					yhsx: yhs1.X,
+					zqsx: zqs1.X,
+					yqsx: yqs1.X,
+					 
+					zhxx: zhx1.X,
+					yhxx: yhx1.X,
+					zqxx: zqx1.X,
+					yqxx: yqx1.X,
+					 
+					//3dy
+					zhsy: zhs1.Y,
+					yhsy: yhs1.Y,
+					zqsy: zqs1.Y,
+					yqsy: yqs1.Y,
+					 
+					zhxy: zhx1.Y,
+					yhxy: yhx1.Y,
+					zqxy: zqx1.Y,
+					yqxy: yqx1.Y,
+					toux: bonetou3d.X,
+					touy: bonetou3d.Y,
+					 
+					//动态骨骼
+					bonetoux: dtbonetou.X,
+					bonetouy: dtbonetou.Y,
+					bonebzx: dtbonebz.X,
+					bonebzy: dtbonebz.Y,
+					bonezjx: dtbonezj.X,
+					bonezjy: dtbonezj.Y,
+					boneyjx: dtboneyj.X,
+					boneyjy: dtboneyj.Y,
+					bonezzx: dtbonezz.X,
+					bonezzy: dtbonezz.Y,
+					boneyzx: dtboneyz.X,
+					boneyzy: dtboneyz.Y,
+					bonezsx: dtbonezs.X,
+					bonezsy: dtbonezs.Y,
+					boneysx: dtboneys.X,
+					boneysy: dtboneys.Y,
+					bonepgx: dtbonepg.X,
+					bonepgy: dtbonepg.Y,
+					bonezxx: dtbonezx.X,
+					bonezxy: dtbonezx.Y,
+					boneyxx: dtboneyx.X,
+					boneyxy: dtboneyx.Y,
+					bonezjox: dtbonezjo.X,
+					bonezjoy: dtbonezjo.Y,
+					boneyjox: dtboneyjo.X,
+					boneyjoy: dtboneyjo.Y,
+	            }
+	            if (RoloDis < app.huizhijvli) {
+	                shadowInfo(actorInfo);
+	            }
+				if (bIsAI) {
+					ai++;
+				} else {
+					playerCout++;
+				}
+	 		}
+			
+			function getTime() {
+			    var date = new Date();
+			    var hour = date.getHours(); 
+			    hour = hour < 10 ? '0' + hour : hour;
+			    var minute = date.getMinutes(); 
+			    minute = minute < 10 ? '0' + minute : minute;
+				var seconds = date.getSeconds(); 
+				seconds = seconds < 10 ? '0' + seconds : seconds;
+			    return hour + ':' + minute + ':' + seconds;
+			}
+			if (playerCout + ai > 0) {
+			drawText7(playerCout, sWidth / 2 - 30, app.renshuY, 26, "#ff0004", true);
+			drawText7(playerCout, sWidth / 2 - 30, app.renshuY, 26, "#ffffff", false);
+			drawText7(ai, sWidth / 2 + 30, app.renshuY, 26, "#00FF00", true);
+			drawText7(ai, sWidth / 2 + 30, app.renshuY, 26, "#ffffff", false);
+			}
+			if (app.xianshitime == '1') {
+			var time = getTime();
+			drawTexttime('时间:' + ' ' + time,  sWidth / 15, app.shijianY, 16, "#FF9900", true);
+			}
+			if (app.isleida) {
+				if (app.leida == '1') { //雷达大
+					//起点xy，矩形宽高，颜色，是否填充矩形
+					drawCircular(100 + app.leidaX, 100 + app.leidaY, 100, 100, "rgba(0,0,0,0.15)", true); //大圈圈圆形填充
+					drawCircular(100 + app.leidaX, 100 + app.leidaY, 100, 100, "red", 2, false); //大圈圈
+					drawCircular(100 + app.leidaX, 100 + app.leidaY, 100, 60, "aqua", 2, false); //小圈圈
+					drawLine(0 + app.leidaX, 100 + app.leidaY, 200 + app.leidaX, 100 + app.leidaY, "#13ce66",
+						2); //横线 起始点xy，终点xy，颜色
+					drawLine(100 + app.leidaX, 100 + app.leidaY, 100 + app.leidaX, 200 + app.leidaY, "#13ce66", 2); //竖线
+					drawLine(30 + app.leidaX, 30 + app.leidaY, 100 + app.leidaX, 100 + app.leidaY, "red", 2); //左竖斜线
+					drawLine(170 + app.leidaX, 30 + app.leidaY, 100 + app.leidaX, 100 + app.leidaY, "red", 2); //右竖斜线
+				} else if (app.leida == '2') { //雷达中
+					//起点xy，矩形宽高，颜色，是否填充矩形
+					drawCircular(80 + app.leidaX, 80 + app.leidaY, 100, 80, "rgba(0,0,0,0.15)", 2); //大圈圈圆形填充
+					drawCircular(80 + app.leidaX, 80 + app.leidaY, 100, 80, "red", 2, false); //大圈圈
+					drawCircular(80 + app.leidaX, 80 + app.leidaY, 100, 48, "aqua", 2, false); //小圈圈
+					drawLine(0 + app.leidaX, 80 + app.leidaY, 160 + app.leidaX, 80 + app.leidaY, "#13ce66",
+						2); //横线 起始点xy，终点xy，颜色
+					drawLine(80 + app.leidaX, 80 + app.leidaY, 80 + app.leidaX, 160 + app.leidaY, "#13ce66", 2); //竖线
+					drawLine(24 + app.leidaX, 24 + app.leidaY, 80 + app.leidaX, 80 + app.leidaY, "red", 2); //左竖斜线
+					drawLine(136 + app.leidaX, 24 + app.leidaY, 80 + app.leidaX, 80 + app.leidaY, "red", 2); //右竖斜线
+				} else if (app.leida == '3') { //雷达小
+					//起点xy，矩形宽高，颜色，是否填充矩形
+					drawCircular(60 + app.leidaX, 60 + app.leidaY, 100, 60, "rgba(0,0,0,0.15)", true); //大圈圈圆形填充
+					drawCircular(60 + app.leidaX, 60 + app.leidaY, 100, 60, "red", 2, false); //大圈圈
+					drawCircular(60 + app.leidaX, 60 + app.leidaY, 100, 36, "aqua", 2, false); //小圈圈
+					drawLine(0 + app.leidaX, 60 + app.leidaY, 120 + app.leidaX, 60 + app.leidaY, "#13ce66",
+						2); //横线 起始点xy，终点xy，颜色
+					drawLine(60 + app.leidaX, 60 + app.leidaY, 60 + app.leidaX, 120 + app.leidaY, "#13ce66", 2); //竖线
+					drawLine(18 + app.leidaX, 18 + app.leidaY, 60 + app.leidaX, 60 + app.leidaY, "red", 2); //左竖斜线
+					drawLine(102 + app.leidaX, 18 + app.leidaY, 60 + app.leidaX, 60 + app.leidaY, "red", 2); //右竖斜线
+				}
+			}
+	}
+	 
+	    function shadowInfo(objectInfo) {
+			if (objectInfo.toprenshu > 0) {
+				drawTexttime('⚠️空降敌人:'+ objectInfo.toprenshu + '人⚠', sWidth / 2, sHeight / 8, 18, "red", "center", true);
+			}
+			if (app.isshoule == '2') {
+				if (objectInfo.dis < 50 && objectInfo.weaponid == 602004 ){
+				        drawTexttime("⚠️注意破片手雷⚠️",  sWidth / 2, sHeight / 2, 15, "#f00", true);
+				                   }
+				if (objectInfo.dis < 50 && objectInfo.weaponid == 602003) {
+				        drawTexttime("⚠️注意燃烧瓶⚠️",  sWidth / 2, sHeight / 2, 15, "#f00", true);
+				                   }
+				if (objectInfo.dis < 50 && objectInfo.weaponid == 602075) {
+				        drawTexttime("⚠️注意铝热剂⚠️",  sWidth / 2, sHeight / 2, 15, "#f00", true);
+				                   }
+				if (objectInfo.dis < 50 && objectInfo.weaponid == 602001) {
+				        drawTexttime("⚠️注意闪光弹⚠️",  sWidth / 2, sHeight / 2, 15, "#f00", true);
+				                   }
+				if (objectInfo.dis < 50 && objectInfo.weaponid == 602009) {
+				        drawTexttime("⚠️注意脉冲手雷⚠️",  sWidth / 2, sHeight / 2, 15, "#f00", true);
+				                   }
+				if (objectInfo.dis < 50 && objectInfo.weaponid == 9825004) {
+				        drawTexttime("⚠️注意破片手雷⚠️",  sWidth / 2, sHeight / 2, 15, "#f00", true);
+				                   }
+				if (objectInfo.dis < 50 && objectInfo.weaponid == 9825003) {
+				        drawTexttime("⚠️注意燃烧瓶⚠️",  sWidth / 2, sHeight / 2, 15, "#f00", true);
+				                   }
+				if (objectInfo.dis < 50 && objectInfo.weaponid == 9825075) {
+				        drawTexttime("⚠️注意铝热剂⚠️",  sWidth / 2, sHeight / 2, 15, "#f00", true);
+				                   }
+				if (objectInfo.dis < 50 && objectInfo.weaponid == 9825001) {
+				        drawTexttime("⚠️注意闪光弹⚠️",  sWidth / 2, sHeight / 2, 15, "#f00", true);
+				                   }
+				if (objectInfo.dis < 50 && objectInfo.weaponid == 9825009) {
+				        drawTexttime("⚠️注意脉冲手雷⚠️",  sWidth / 2, sHeight / 2, 15, "#f00", true);
+				                   }
+				if (objectInfo.dis < 300 && objectInfo.weaponid == 107909) {
+				        drawTexttime("⚠️有人操作迫击炮⚠️",  sWidth / 2, sHeight / 2, 15, "#f00", true);
+								   }
+				}
+	        var color = "#F00";
+			var temColor = objectInfo.isAI?"#00FF00":"#ff0000";
+			var xue123 = objectInfo.hp>=60?'#28FF28':objectInfo.hp>=40? '#f5c51e':objectInfo.hp>=20? '#f36512':(objectInfo.hp<=20)? '#fc0006': 'green';
+			var colorjvli3 = objectInfo.isAI?'#FFFFFF':objectInfo.dis>=300?'#33CCFF':(objectInfo.dis>=200)?'#FFFF33':objectInfo.dis>=100?'#FD8708':objectInfo.dis>=50?'#FF66CC':(objectInfo.dis<=50)?'#FF3333':'red';
+	        if (objectInfo.team != objectInfo.MT) { //objectInfo.MT
+	           if (objectInfo.team == 1) {
+	                var colorStr1 = "";
+	            } else if (objectInfo.team == 2) {
+	                var colorStr = colorStr2;
+	            } else if (objectInfo.team == 3) {
+	                var colorStr = colorStr3;
+	            } else if (objectInfo.team == 4) {
+	                var colorStr = colorStr4;
+	            } else if (objectInfo.team == 5) {
+	                var colorStr = colorStr5;
+	            } else if (objectInfo.team == 6) {
+	                var colorStr = colorStr6;
+	            } else if (objectInfo.team == 7) {
+	                var colorStr = colorStr7;
+	            } else if (objectInfo.team == 8) {
+	                var colorStr = colorStr8;
+	            } else if (objectInfo.team == 9) {
+	                var colorStr = colorStr9;
+	            } else if (objectInfo.team == 10) {
+	                var colorStr = colorStr10;
+	            } else if (objectInfo.team == 11) {
+	                var colorStr = colorStr11;
+	            } else if (objectInfo.team == 12) {
+	                var colorStr = colorStr12;
+	            } else if (objectInfo.team == 13) {
+	                var colorStr = colorStr13;
+	            } else if (objectInfo.team == 14) {
+	                var colorStr = colorStr14;
+	            } else if (objectInfo.team == 15) {
+	                var colorStr = colorStr15;
+	            } else if (objectInfo.team == 16) {
+	                var colorStr = colorStr16;
+	            } else if (objectInfo.team == 17) {
+	                var colorStr = colorStr17;
+	            } else if (objectInfo.team == 18) {
+	                var colorStr = colorStr18;
+	            } else if (objectInfo.team == 19) {
+	                var colorStr = colorStr19;
+	            } else if (objectInfo.team == 20) {
+	                var colorStr = colorStr10;
+	            } else if (objectInfo.team == 21) {
+	                var colorStr = colorStr21;
+	            } else if (objectInfo.team == 22) {
+	                var colorStr = colorStr22;
+	            } else if (objectInfo.team == 23) {
+	                var colorStr = colorStr23;
+	            } else if (objectInfo.team == 24) {
+	                var colorStr = colorStr24;
+	            } else if (objectInfo.team == 25) {
+	                var colorStr = colorStr25;
+	            } else if (objectInfo.team == 26) {
+	                var colorStr = colorStr26;
+	            } else if (objectInfo.team == 27) {
+	                var colorStr = colorStr27;
+	            } else if (objectInfo.team == 28) {
+	                var colorStr = colorStr28;
+	            } else if (objectInfo.team == 29) {
+	                var colorStr = colorStr29;
+	            } else if (objectInfo.team == 30) {
+	                var colorStr = colorStr30;
+	            } else if (objectInfo.team == 31) {
+	                var colorStr = colorStr31;
+	            } else if (objectInfo.team == 32) {
+	                var colorStr = colorStr32;
+	            } else if (objectInfo.team == 33) {
+	                var colorStr = colorStr33;
+	            } else if (objectInfo.team == 34) {
+	                var colorStr = colorStr34;
+	            } else if (objectInfo.team == 35) {
+	                var colorStr = colorStr35;
+	            } else if (objectInfo.team == 36) {
+	                var colorStr = colorStr36;
+	            } else if (objectInfo.team == 37) {
+	                var colorStr = colorStr37;
+	            } else if (objectInfo.team == 38) {
+	                var colorStr = colorStr38;
+	            } else if (objectInfo.team == 39) {
+	                var colorStr = colorStr39;
+	            } else if (objectInfo.team == 40) {
+	                var colorStr = colorStr40;
+	            } else if (objectInfo.team == 41) {
+	                var colorStr = colorStr41;
+	            } else if (objectInfo.team == 42) {
+	                var colorStr = colorStr42;
+	            } else if (objectInfo.team == 43) {
+	                var colorStr = colorStr43;
+	            } else if (objectInfo.team == 44) {
+	                var colorStr = colorStr44;
+	            } else if (objectInfo.team == 45) {
+	                var colorStr = colorStr45;
+	            } else if (objectInfo.team == 46) {
+	                var colorStr = colorStr46;
+	            } else if (objectInfo.team == 47) {
+	                var colorStr = colorStr47;
+	            } else if (objectInfo.team == 48) {
+	                var colorStr = colorStr48;
+	            } else if (objectInfo.team == 49) {
+	                var colorStr = colorStr49;
+	            } else if (objectInfo.team == 50) {
+	                var colorStr = colorStr50;
+	            } else if (objectInfo.team == 51) {
+	                var colorStr = colorStr51;
+	            } else if (objectInfo.team == 52) {
+	                var colorStr = colorStr52;
+	            } else if (objectInfo.team == 53) {
+	                var colorStr = colorStr53;
+	            } else if (objectInfo.team == 54) {
+	                var colorStr = colorStr54;
+	            } else if (objectInfo.team == 55) {
+	                var colorStr = colorStr55;
+	            } else if (objectInfo.team == 56) {
+	                var colorStr = colorStr56;
+	            } else if (objectInfo.team == 57) {
+	                var colorStr = colorStr58;
+	            } else if (objectInfo.team == 59) {
+	                var colorStr = colorStr59;
+	            } else if (objectInfo.team == 60) {
+	                var colorStr = colorStr60;
+	            } else if (objectInfo.team == 61) {
+	                var colorStr = colorStr62;
+	            } else if (objectInfo.team == 63) {
+	                var colorStr = colorStr63;
+	            } else if (objectInfo.team == 64) {
+	                var colorStr = colorStr64;
+	            } else if (objectInfo.team == 65) {
+	                var colorStr = colorStr65;
+	            } else if (objectInfo.team == 66) {
+	                var colorStr = colorStr66;
+	            } else if (objectInfo.team == 67) {
+	                var colorStr = colorStr67;
+	            } else if (objectInfo.team == 68) {
+	                var colorStr = colorStr68;
+	            } else if (objectInfo.team == 69) {
+	                var colorStr = colorStr69;
+	            } else if (objectInfo.team == 70) {
+	                var colorStr = colorStr70;
+	            } else if (objectInfo.team == 71) {
+	                var colorStr = colorStr71;
+	            } else if (objectInfo.team == 72) {
+	                var colorStr = colorStr72;
+	            } else if (objectInfo.team == 73) {
+	                var colorStr = colorStr73;
+	            } else if (objectInfo.team == 74) {
+	                var colorStr = colorStr74;
+	            } else if (objectInfo.team == 75) {
+	                var colorStr = colorStr75;
+	            } else if (objectInfo.team == 76) {
+	                var colorStr = colorStr76;
+	            } else if (objectInfo.team == 77) {
+	                var colorStr = colorStr77;
+	            } else if (objectInfo.team == 78) {
+	                var colorStr = colorStr78;
+	            } else if (objectInfo.team == 79) {
+	                var colorStr = colorStr79;
+	            } else if (objectInfo.team == 80) {
+	                var colorStr = colorStr80;
+	            } else if (objectInfo.team == 81) {
+	                var colorStr = colorStr81;
+	            } else if (objectInfo.team == 82) {
+	                var colorStr = colorStr82;
+	            } else if (objectInfo.team == 83) {
+	                var colorStr = colorStr83;
+	            } else if (objectInfo.team == 84) {
+	                var colorStr = colorStr84;
+	            } else if (objectInfo.team == 85) {
+	                var colorStr = colorStr85;
+	            } else if (objectInfo.team == 86) {
+	                var colorStr = colorStr86;
+	            } else if (objectInfo.team == 87) {
+	                var colorStr = colorStr87;
+	            } else if (objectInfo.team == 88) {
+	                var colorStr = colorStr88;
+	            } else if (objectInfo.team == 89) {
+	                var colorStr = colorStr89;
+	            } else if (objectInfo.team == 90) {
+	                var colorStr = colorStr90;
+	            } else if (objectInfo.team == 91) {
+	                var colorStr = colorStr91;
+	            } else if (objectInfo.team == 92) {
+	                var colorStr = colorStr92;
+	            } else if (objectInfo.team == 93) {
+	                var colorStr = colorStr93;
+	            } else if (objectInfo.team == 94) {
+	                var colorStr = colorStr94;
+	            } else if (objectInfo.team == 95) {
+	                var colorStr = colorStr95;
+	            } else if (objectInfo.team == 96) {
+	                var colorStr = colorStr96;
+	            } else if (objectInfo.team == 97) {
+	                var colorStr = colorStr97;
+	            } else if (objectInfo.team == 98) {
+	                var colorStr = colorStr98;
+	            } else if (objectInfo.team == 99) {
+	                var colorStr = colorStr99;
+	            } else if (objectInfo.team == 100) {
+	                var colorStr = colorStr100;
+	            }
+	
+	            //如果是人机的话 名字 变为 BOT
+	            if (objectInfo.isAI) objectInfo.name = "🐔🐔🐔";
+	            //如果是人机的话 对标 变为 AI
+	            if (objectInfo.isAI) objectInfo.team = "🐔";
+				
+				if (app.isleida) {
+					if (app.leida == '1') { //雷达大
+						if (objectInfo.dis < 340) {
+							//绘制圆形带箭头 中心点xy,半径, 箭头旋转角度, 圆形颜色，箭头颜色（雷达点朝向）
+							drawCMark((objectInfo.radx / 3.5 + 100) + app.leidaX, (-objectInfo.rady / 3.5 + 100) + app.leidaY, 4,
+								objectInfo.towards, objectInfo.hp <= 0 ? "yellow" : objectInfo.isAI ? "lime" : "red", "white");
+						}
+					} else if (app.leida == '2') { //雷达中
+						if (objectInfo.dis < 340) {
+							drawCMark((objectInfo.radx / 4.4 + 80) + app.leidaX, (-objectInfo.rady / 4.4 + 80) + app.leidaY, 3.2,
+								objectInfo.towards, objectInfo.hp <= 0 ? "yellow" : objectInfo.isAI ? "lime" : "red", "white");
+						}
+					} else if (app.leida == '3') { //雷达小
+						if (objectInfo.dis < 340) {
+							drawCMark((objectInfo.radx / 5.8 + 60) + app.leidaX, (-objectInfo.rady / 5.8 + 60) + app.leidaY, 2.4,
+								objectInfo.towards, objectInfo.hp <= 0 ? "yellow" : objectInfo.isAI ? "lime" : "red", "white");
+						}
+					}
+				}
+	
+	            //射线
+	            if (app.isLine) {
+	            drawLine(sWidth / 2, 9, objectInfo.x, objectInfo.y - 20, temColor)
+	            }
+	            
+	            if (objectInfo.x < 0 || objectInfo.y < 0 || objectInfo.x > sWidth || objectInfo.y > sHeight) {
+	            if (app.isBackenemies) {
+	                    if (objectInfo.x < 0) objectInfo.x = 20;
+	                    if (objectInfo.y < 0) objectInfo.y = 20;
+	                    if (objectInfo.x > sWidth) objectInfo.x = sWidth - 20;
+	                    if (objectInfo.y > sHeight) objectInfo.y = sHeight - 20;
+	                    drawCircular(objectInfo.x, objectInfo.y, 100, 15, objectInfo.isAI ? "rgba(0,255,0,0.6)" : "rgba(255,0,0,0.6)", true); 
+	                    drawText(`${objectInfo.dis}m`, objectInfo.x, objectInfo.y - 9, 10, "white", "center", true);
+	            }
+	                    return
+	                }
+					if (app.isBone) {
+						if (objectInfo.dis <= app.gugefw && objectInfo.hp > 0) {
+							//动态全骨
+							if (app.guge == 'qg') {
+								//drawCircular(objectInfo.bonetoux, objectInfo.bonetouy - 1, 100, objectInfo.w/9, 'yellow', false);
+								drawLine1(objectInfo.bonetoux, objectInfo.bonetouy, objectInfo.bonebzx, objectInfo.bonebzy,
+									objectInfo.isAI ? "#00ff00" : "red");
+								drawLine1(objectInfo.bonebzx, objectInfo.bonebzy, objectInfo.bonezjx, objectInfo.bonezjy,
+									objectInfo.isAI ? "#00ff00" : "red");
+								drawLine1(objectInfo.bonebzx, objectInfo.bonebzy, objectInfo.boneyjx, objectInfo.boneyjy,
+									objectInfo.isAI ? "#00ff00" : "red");
+								drawLine1(objectInfo.bonezjx, objectInfo.bonezjy, objectInfo.bonezzx, objectInfo.bonezzy,
+									objectInfo.isAI ? "#00ff00" : "red");
+								drawLine1(objectInfo.boneyjx, objectInfo.boneyjy, objectInfo.boneyzx, objectInfo.boneyzy,
+									objectInfo.isAI ? "#00ff00" : "red");
+								drawLine1(objectInfo.bonezzx, objectInfo.bonezzy, objectInfo.bonezsx, objectInfo.bonezsy,
+									objectInfo.isAI ? "#00ff00" : "red");
+								drawLine1(objectInfo.boneyzx, objectInfo.boneyzy, objectInfo.boneysx, objectInfo.boneysy,
+									objectInfo.isAI ? "#00ff00" : "red");
+								drawLine1(objectInfo.bonebzx, objectInfo.bonebzy, objectInfo.bonepgx, objectInfo.bonepgy,
+									objectInfo.isAI ? "#00ff00" : "red");
+								drawLine1(objectInfo.bonepgx, objectInfo.bonepgy, objectInfo.bonezxx, objectInfo.bonezxy,
+									objectInfo.isAI ? "#00ff00" : "red");
+								drawLine1(objectInfo.bonezxx, objectInfo.bonezxy, objectInfo.bonezjox, objectInfo.bonezjoy,
+									objectInfo.isAI ? "#00ff00" : "red");
+								drawLine1(objectInfo.bonepgx, objectInfo.bonepgy, objectInfo.boneyxx, objectInfo.boneyxy,
+									objectInfo.isAI ? "#00ff00" : "red");
+								drawLine1(objectInfo.boneyxx, objectInfo.boneyxy, objectInfo.boneyjox, objectInfo.boneyjoy,
+									objectInfo.isAI ? "#00ff00" : "red");
+								//动态半骨
+							} else if (app.guge == 'bg') {
+								drawLine1(objectInfo.bonepgx, objectInfo.bonepgy, objectInfo.bonezxx, objectInfo.bonezxy,
+									objectInfo.isAI ? "#00ff00" : "red");
+								drawLine1(objectInfo.bonezxx, objectInfo.bonezxy, objectInfo.bonezjox, objectInfo.bonezjoy,
+									objectInfo.isAI ? "#00ff00" : "red");
+								drawLine1(objectInfo.bonepgx, objectInfo.bonepgy, objectInfo.boneyxx, objectInfo.boneyxy,
+									objectInfo.isAI ? "#00ff00" : "red");
+								drawLine1(objectInfo.boneyxx, objectInfo.boneyxy, objectInfo.boneyjox, objectInfo.boneyjoy,
+									objectInfo.isAI ? "#00ff00" : "red");
+							}
+						}
+					}
+	            //方框
+	            if (app.isBox) {
+	            	//方框风格
+	            	if (app.fangkuang == '1' || objectInfo.hp <= 0) {
+	            		//2D巡查方框
+						drawRectc(objectInfo.x - objectInfo.w / 2, objectInfo.y, objectInfo.w, objectInfo.h, temColor, false);
+	            		//drawMyRect(objectInfo.x - objectInfo.w / 2, objectInfo.y, objectInfo.w, objectInfo.h, objectInfo.hp <=0 ? "yellow" : objectInfo.isAI ? "white" :"red", false);
+	            	} else if (app.fangkuang == '3') {
+							drawRectc(objectInfo.x - objectInfo.w / 2, objectInfo.y, objectInfo.w, objectInfo.h, "#65fff7", false);
+						} else if (app.fangkuang == '2') {
+	            		//动态3D方框 距离小于100米绘制3d框
+	            		if (objectInfo.dis <= 100) {
+	            			//上
+	            			drawLine1(objectInfo.yqsx, objectInfo.yqsy, objectInfo.zqsx, objectInfo.zqsy, objectInfo.hp <= 0 ?
+	            				"yellow" : "white");
+	            			drawLine1(objectInfo.zqsx, objectInfo.zqsy, objectInfo.zhsx, objectInfo.zhsy, objectInfo.hp <= 0 ?
+	            				"yellow" : "white");
+	            			drawLine1(objectInfo.zhsx, objectInfo.zhsy, objectInfo.yhsx, objectInfo.yhsy, objectInfo.hp <= 0 ?
+	            				"yellow" : "white");
+	            			drawLine1(objectInfo.yhsx, objectInfo.yhsy, objectInfo.yqsx, objectInfo.yqsy, objectInfo.isAI ?
+	            				"lime" : "red");
+	            			//下
+	            			drawLine1(objectInfo.yqxx, objectInfo.yqxy, objectInfo.zqxx, objectInfo.zqxy, objectInfo.hp <= 0 ?
+	            				"yellow" : "white");
+	            			drawLine1(objectInfo.zqxx, objectInfo.zqxy, objectInfo.zhxx, objectInfo.zhxy, objectInfo.hp <= 0 ?
+	            				"yellow" : "white");
+	            			drawLine1(objectInfo.zhxx, objectInfo.zhxy, objectInfo.yhxx, objectInfo.yhxy, objectInfo.hp <= 0 ?
+	            				"yellow" : "white");
+	            			drawLine1(objectInfo.yhxx, objectInfo.yhxy, objectInfo.yqxx, objectInfo.yqxy, objectInfo.isAI ?
+	            				"lime" : "red");
+	            			//从上到下
+	            			drawLine1(objectInfo.zhsx, objectInfo.zhsy, objectInfo.zhxx, objectInfo.zhxy, objectInfo.hp <= 0 ?
+	            				"yellow" : "white");
+	            			drawLine1(objectInfo.yhsx, objectInfo.yhsy, objectInfo.yhxx, objectInfo.yhxy, objectInfo.isAI ?
+	            				"lime" : "red");
+	            			drawLine1(objectInfo.zqsx, objectInfo.zqsy, objectInfo.zqxx, objectInfo.zqxy, objectInfo.hp <= 0 ?
+	            				"yellow" : "white");
+	            			drawLine1(objectInfo.yqsx, objectInfo.yqsy, objectInfo.yqxx, objectInfo.yqxy, objectInfo.isAI ?
+	            				"lime" : "red");
+	            			//距离大于100米绘制2d框
+	            		} else if (objectInfo.dis > 100) {
+	            			//drawMyRect(objectInfo.x - objectInfo.w / 2, objectInfo.y, objectInfo.w, objectInfo.h, objectInfo.hp <= 0 ? "yellow" : objectInfo.isAI ? "lime" : "#00ffff", false);
+	            			drawRect(objectInfo.x - objectInfo.w / 2, objectInfo.y, objectInfo.w, objectInfo.h, objectInfo.hp <= 0 ? "yellow" : objectInfo.isAI ? "#00ff00" : "red", false);
+	            		}
+					}
+	            }
+	            
+	if (app.ishuizhi == '1') {
+	                //对标背景  
+	 					drawText1('▼', objectInfo.x - 0.5, objectInfo.y - 18.9,8, colorStr, true);
+	 					//队标背景
+	 					drawRectangle(objectInfo.x - 35, objectInfo.y - 21, 14, 10, colorStr, true);
+	 					//名字背景
+	 					drawRectangle1(objectInfo.x - 21, objectInfo.y - 21, 52.8, 10, 0.8, "#333", false);
+	 					//距离背景
+	 					drawRectangle2(objectInfo.x + 17.8, objectInfo.y - 21, 14, 10, colorStr, true);
+
+	            
+	            if (app.isxue) {
+	                //血条
+	                drawRoundRect(objectInfo.x - 35, objectInfo.y - 11, 68, 1.2, 0, "rgba(0,0,0,0.4)", true); //利用实心矩形填充
+	 				drawRoundRect(objectInfo.x - 35, objectInfo.y - 11, Math.ceil(objectInfo.hp / 1.5), 1.2, 0, objectInfo.hp < 80 ? '#ff1e00' : objectInfo.hp < 35 ? 'red' : 'white', true);
+	            }
+	            
+	            if (app.isInfo) {
+	            //名字
+					if (objectInfo.name.length > 5) objectInfo.name = `${objectInfo.name.slice(0, 5)}...`
+	 			drawText(objectInfo.name, objectInfo.x + 1, objectInfo.y - 21, 7, "#FFF", "center", true);
+				drawText("" + objectInfo.team + "", objectInfo.x - 28.5, objectInfo.y - 22, 9, "#333", false);
+				drawText("" + objectInfo.team + "", objectInfo.x - 28.5, objectInfo.y - 22, 9, "#FFF", true);
+	 				}
+				
+				//距离
+	            if (app.isDis) {
+	            drawText("" + objectInfo.dis + "", objectInfo.x + 24.8, objectInfo.y - 22, 9, "#333", false);
+	            drawText("" + objectInfo.dis + "", objectInfo.x + 24.8, objectInfo.y - 22, 9, "#FFF", true);
+	
+	            }
+				if (app.ishold) {
+					var shouchi = app.ItemsID[objectInfo.weaponid];
+				if (app.tietu == '1') {
+	 						var pngY = "60";
+	 						if (app.isLine == false && app.ishold == false && app.isDis ==
+	 							false) pngY = "48";
+	 						//新贴图
+	 						//获取枪械图标
+	 						var img = new Image();
+	 						img.src = "https://imgcdn.gp.qq.com/images/replay/small/" + (objectInfo.weaponid != 0 ? objectInfo.weaponid : 108000) +
+	 						".png";
+	 						//绘制枪械图标
+	 						circleImgTwo(img, objectInfo.x - 30, objectInfo.y - 60, 60, 50);
+	 			}
+				else if (app.tietu == '2') {
+	 					if (objectInfo.hp > 0) {
+	 						drawText("" + shouchi + "", objectInfo.x, objectInfo.y - 30, 7, "white", true);
+	 					} else if (objectInfo.hp <= 0) {
+	 						drawText("[倒地]", objectInfo.x, objectInfo.y - 30, 7, "white", "left", true);
+	 					}
+				} 
+		 }
+	}
+	    
+	if (app.ishuizhi == '2') {
+			    
+			    if (app.isxue) {
+			        //血条
+			       drawRoundRect2(objectInfo.x - 25, objectInfo.y - 20, objectInfo.hp / 2, 5, 5, xue123 , true);
+			       drawRoundRect2(objectInfo.x - 25, objectInfo.y - 20, 50, 5, 5, "#333", false);
+			       drawRectc(objectInfo.x - 15, objectInfo.y - 20, 10, 5, "#333", false);
+			       drawRectc(objectInfo.x - 5, objectInfo.y - 20, 10, 5, "#333", false);
+			       drawRectc(objectInfo.x + 5, objectInfo.y - 20, 10, 5, "#333", false);	
+			    }
+			    
+			    if (app.isInfo) {
+			    //名字
+			    drawTexta("[" + objectInfo.team + "]" + objectInfo.name, objectInfo.x, objectInfo.y - 30, 8, "#333", false);
+			    drawTexta("[" + objectInfo.team + "]" + objectInfo.name, objectInfo.x, objectInfo.y - 30, 8, colorStr , true);
+			    	}
+			    
+			    //距离
+			    if (app.isDis) {
+			   if (objectInfo.x > sWidth / 2) {
+			   			drawTextb("[" + objectInfo.dis + "m]", objectInfo.x- 13, objectInfo.y - 15, 10, "#333", false); //利用空心文字描边
+			   			drawTextb("[" + objectInfo.dis + "m]", objectInfo.x- 13, objectInfo.y - 15, 10, colorjvli3, true);
+			   } else {
+			   			drawTextb("[" + objectInfo.dis + "m]", objectInfo.x- 13, objectInfo.y - 15, 10, "#333", false); //利用空心文字描边
+			   			drawTextb("[" + objectInfo.dis + "m]", objectInfo.x- 13, objectInfo.y - 15, 10, colorjvli3, true);
+			   }
+			    
+			    }
+			    if (app.ishold) {
+			    	var shouchi = app.ItemsID[objectInfo.weaponid];
+			    if (app.tietu == '1') {
+			    			var pngY = "60";
+			    			if (app.isLine == false && app.ishold == false && app.isDis ==
+			    				false) pngY = "48";
+			    			//新贴图
+			    			//获取枪械图标
+			    			var img = new Image();
+			    			img.src = "https://imgcdn.gp.qq.com/images/replay/small/" + (objectInfo.weaponid != 0 ? objectInfo.weaponid : 108000) +
+			    			".png";
+			    			//绘制枪械图标
+			    			circleImgTwo(img, objectInfo.x - 30, objectInfo.y - 60, 60, 50);
+			    }
+			    else if (app.tietu == '2') {
+			    		if (objectInfo.hp > 0) {
+	 					drawTexta('「' + shouchi + '」',objectInfo.x , objectInfo.y - 40, 10, "#da002b", false);
+	 					drawTexta('「' + shouchi + '」',objectInfo.x , objectInfo.y - 40, 10, "white", true);
+	 					} else if (objectInfo.hp <= 0) {
+	 					drawTexta("「倒地」", objectInfo.x, objectInfo.y - 40, 10, "#da002b", false);
+	 					drawTexta("「倒地」", objectInfo.x, objectInfo.y - 40, 10, "white", true);
+	 					}
+			    } 
+			}
+	}
+	if (app.ishuizhi == '3') {
+		if (app.isxue) {
+		        //血条
+		        drawCircular(objectInfo.x, objectInfo.y - 36, Math.ceil(objectInfo.hp), 11, objectInfo.hp <= 30 ? "red" : "#28ff1d", 5, false);
+		    }
+		    
+		    if (app.isInfo) {
+		    //名字
+		   drawText(objectInfo.team + " " + objectInfo.name, objectInfo.x, objectInfo.y - 16, 10, "yellow", "center", true);
+		    	}
+		    
+		    //距离
+		    if (app.isDis) {
+		  drawText(objectInfo.dis, objectInfo.x, objectInfo.y - 42, 10, "#FFF", "center", true);
+		    
+		    }
+		    if (app.ishold) {
+				var shouchi = app.ItemsID[objectInfo.weaponid];
+				if (objectInfo.hp > 0) {
+					drawText("" + shouchi + "", objectInfo.x, objectInfo.y - 24, 7, "red", true);
+				} else if (objectInfo.hp <= 0) {
+					drawText("[倒地]", objectInfo.x, objectInfo.y - 24, 7, "white", "left", true);
+				}
+		   
+		     
+		}
+				
+	}
+	 if (app.ishuizhi == '4') {
+		 // 倒三角形 开始点，x,y 途径，x,y 终点，x,y  
+		 drawTriangle(objectInfo.x - 3, objectInfo.y - 12, objectInfo.x, objectInfo.y - 6, objectInfo.x + 3,objectInfo.y - 12, colorStr, 0.5, true);
+		 drawRectangle(objectInfo.x - 46, objectInfo.y - 29, 16, 14, "#FF9900", 0.8, true);
+
+	           if (app.isxue) {
+	                   //血条
+	                   drawRoundRect(objectInfo.x - 46, objectInfo.y - 15, 91, 3, 0, "rgba(0,0,0,0.4)", true); //利用实心矩形填充
+	                   drawRoundRect(objectInfo.x - 46, objectInfo.y - 15, Math.ceil(objectInfo.hp / 1.1), 3, 0, objectInfo.hp <= 30 ? "rgba(255,0,0,0.8)" : "rgba(0,255,0,0.8)", true);
+	               }
+	               
+	               if (app.isInfo) {
+	               //名字
+	             if (objectInfo.name.length > 7) objectInfo.name = `${objectInfo.name.slice(0, 6)}...`
+	             drawText(objectInfo.name, objectInfo.x + 8, objectInfo.y - 28, 10, "white", "center", true); 
+				 drawText(objectInfo.team, objectInfo.x - 38, objectInfo.y - 28, 10, "#e83148", "center", true);
+	               	}
+	               
+	               //距离
+	               if (app.isDis) {
+	            drawTextb("[" + objectInfo.dis + "m]", objectInfo.x- 13, objectInfo.y - 14, 10, "yellow", true);
+	               
+	               }
+	               if (app.ishold) {
+	               	var shouchi = app.ItemsID[objectInfo.weaponid];
+	               if (app.tietu == '1') {
+	               			var pngY = "60";
+	               			if (app.isLine == false && app.ishold == false && app.isDis ==
+	               				false) pngY = "48";
+	               			//新贴图
+	               			//获取枪械图标
+	               			var img = new Image();
+	               			img.src = "https://imgcdn.gp.qq.com/images/replay/small/" + (objectInfo.weaponid != 0 ? objectInfo.weaponid : 108000) +
+	               			".png";
+	               			//绘制枪械图标
+	               			circleImgTwo(img, objectInfo.x - 30, objectInfo.y - 60, 60, 50);
+	               }
+	               else if (app.tietu == '2') {
+	 	if (objectInfo.hp > 0) {
+	 	drawTexta(shouchi,objectInfo.x , objectInfo.y - 40, 10, "red", true);
+	 	} else if (objectInfo.hp <= 0) {
+	 	drawTexta("倒地", objectInfo.x, objectInfo.y - 40, 10, "white", true);
+	 	}
+	               } 
+	           }
+	            } 
+	
+	        }
+	    }
+	    // ********************* 绘图相关 *********************
+	    //清空画布
+	    function clearCtx() {
+	        ctx.clearRect(0, 0, canvasDom.width, canvasDom.height);
+	    }
+		function drawTriangle(x1, y1, x2, y2, x3, y3, color, globalAlpha, isFill = true) {
+			x1 *= iosScale;
+			y1 *= iosScale;
+			x2 *= iosScale;
+			y2 *= iosScale;
+			x3 *= iosScale;
+			y3 *= iosScale;
+		 
+			//三角形
+			ctx.beginPath(); //开始绘制
+			ctx.strokeStyle = color;
+			ctx.fillStyle = color;
+			ctx.globalAlpha = globalAlpha;
+			ctx.moveTo(x1, y1); //开始点，设置x,y
+			ctx.lineTo(x2, y2); //途经点，设置x,y
+			ctx.lineTo(x3, y3); //最终点，设置x,y
+			ctx.closePath(); //闭合路径
+			if (isFill) {
+				ctx.fill(); //绘制实心
+			} else {
+				ctx.stroke(); //绘制空心
+			}
+		}
+		/***************骨骼函数*******************/
+		function getBoneWorldPos(boneTransAddr, c2wMatrix) {
+			var boneTrans = {
+				Rotation: {
+					x: readFloat(boneTransAddr),
+					y: readFloat(boneTransAddr + 4),
+					z: readFloat(boneTransAddr + 8),
+					w: readFloat(boneTransAddr + 12),
+				},
+				Translation: {
+					X: readFloat(boneTransAddr + 16),
+					Y: readFloat(boneTransAddr + 20),
+					Z: readFloat(boneTransAddr + 24),
+					W: readFloat(boneTransAddr + 28),
+				},
+				Scale3D: {
+					X: readFloat(boneTransAddr + 32),
+					Y: readFloat(boneTransAddr + 36),
+					Z: readFloat(boneTransAddr + 40),
+				},
+			}
+			var boneMatrix = TransformToMatrix(boneTrans);
+			return MatrixToVector(MatrixMulti(boneMatrix, c2wMatrix));
+		}
+		 
+		function MatrixToVector(matrix) {
+			var Vector3 = {
+				X: matrix[3][0],
+				Y: matrix[3][1],
+				Z: matrix[3][2]
+			}
+			return Vector3;
+		}
+		 
+		function MatrixMulti(m1, m2) {
+			var matrix = createArrTwo(4, 4, 0);
+			for (var i = 0; i < 4; i++) {
+				for (var j = 0; j < 4; j++) {
+					for (var k = 0; k < 4; k++) {
+						matrix[i][j] += m1[i][k] * m2[k][j];
+					}
+				}
+			}
+			return matrix;
+		}
+		function fuzhi() {
+			      var text = document.getElementById("ID").innerText;
+			
+			      // 创建一个临时的文本输入框
+			      var textArea = document.createElement("textarea");
+			      textArea.value = text;  // 设置文本框的值为要复制的内容
+			      document.body.appendChild(textArea);  // 将文本框添加到页面中
+			
+			      // 选中并复制文本
+			      textArea.select();
+			      document.execCommand("copy");
+			
+			      // 删除临时的文本框
+			      document.body.removeChild(textArea);
+			
+			      // 提示用户复制成功
+			      alert("授权状态与信息已复制到剪贴板！");
+			}
+		function TransformToMatrix(transform) {
+			var matrix = createArrTwo(4, 4, 0);
+		 
+			matrix[3][0] = transform.Translation.X;
+			matrix[3][1] = transform.Translation.Y;
+			matrix[3][2] = transform.Translation.Z;
+		 
+			var x2 = transform.Rotation.x + transform.Rotation.x;
+			var y2 = transform.Rotation.y + transform.Rotation.y;
+			var z2 = transform.Rotation.z + transform.Rotation.z;
+		 
+			var xx2 = transform.Rotation.x * x2;
+			var yy2 = transform.Rotation.y * y2;
+			var zz2 = transform.Rotation.z * z2;
+		 
+			matrix[0][0] = (1.0 - (yy2 + zz2)) * transform.Scale3D.X;
+			matrix[1][1] = (1.0 - (xx2 + zz2)) * transform.Scale3D.Y;
+			matrix[2][2] = (1.0 - (xx2 + yy2)) * transform.Scale3D.Z;
+		 
+			var yz2 = transform.Rotation.y * z2;
+			var wx2 = transform.Rotation.w * x2;
+			matrix[2][1] = (yz2 - wx2) * transform.Scale3D.Z;
+			matrix[1][2] = (yz2 + wx2) * transform.Scale3D.Y;
+		 
+			var xy2 = transform.Rotation.x * y2;
+			var wz2 = transform.Rotation.w * z2;
+			matrix[1][0] = (xy2 - wz2) * transform.Scale3D.Y;
+			matrix[0][1] = (xy2 + wz2) * transform.Scale3D.X;
+		 
+			var xz2 = transform.Rotation.x * z2;
+			var wy2 = transform.Rotation.w * y2;
+			matrix[2][0] = (xz2 + wy2) * transform.Scale3D.Z;
+			matrix[0][2] = (xz2 - wy2) * transform.Scale3D.X;
+		 
+			matrix[0][3] = 0;
+			matrix[1][3] = 0;
+			matrix[2][3] = 0;
+			matrix[3][3] = 1;
+		 
+			return matrix;
+		}
+		 
+		function createArrTwo(num1, num2, data) {
+			let arr = new Array(num1)
+			for (let i = 0; i < num1; ++i) {
+				arr[i] = new Array(num2)
+				for (let x = 0; x < num2; ++x) {
+					arr[i][x] = data
+				}
+			}
+			return arr
+		}
+		/***************骨骼函数*******************/
+	
+	    //设置线宽
+	    function setLineWidth(w) {
+	        ctx.lineWidth = w;
+	    }
+	    //绘制线条，起始点xy，终点xy，颜色
+	    function drawLine(x1, y1, x2, y2, color) {
+	        x1 *= iosScale;
+	        y1 *= iosScale;
+	        x2 *= iosScale;
+	        y2 *= iosScale;
+	
+	        ctx.beginPath();
+	        ctx.globalAlpha = 0.8;
+	        ctx.lineWidth = 2;
+	        ctx.fillStyle = color;
+	        ctx.strokeStyle = color;
+	        ctx.moveTo(x1, y1);
+	        ctx.lineTo(x2, y2);
+	        ctx.stroke();
+	        ctx.closePath();
+	    }
+		function drawLine1(x1, y1, x2, y2, color) {
+		    x1 *= iosScale;
+		    y1 *= iosScale;
+		    x2 *= iosScale;
+		    y2 *= iosScale;
+			
+		    ctx.beginPath();
+		    ctx.globalAlpha = 0.8;
+		    ctx.lineWidth = app.xian;
+		    ctx.fillStyle = color;
+		    ctx.strokeStyle = color;
+		    ctx.moveTo(x1, y1);
+		    ctx.lineTo(x2, y2);
+		    ctx.stroke();
+		    ctx.closePath();
+		}
+	    //绘制矩形 起点xy，矩形宽高，颜色，是否填充矩形
+	    function drawMyRect(x, y, width, height, lineWidth, color) {
+	
+	    x *= iosScale;
+	    y *= iosScale;
+	    width *= iosScale;
+	    height *= iosScale;
+	
+	    ctx.lineWidth = lineWidth;
+	    ctx.strokeStyle = color;
+	
+	    ctx.beginPath();
+	
+	    ctx.moveTo(x, y);
+	    ctx.lineTo(Number(x) + Number(width) / 6, y);
+	    ctx.closePath();
+	
+	    ctx.moveTo(x, y);
+	    ctx.lineTo(x, Number(y) + Number(height / 9));
+	    ctx.closePath();
+	
+	    ctx.moveTo(Number(x) + Number(width) - Number(width) / 6, y);
+	    ctx.lineTo(Number(x) + Number(width), y);
+	    ctx.closePath();
+	
+	    ctx.moveTo(Number(x) + Number(width), y);
+	    ctx.lineTo(Number(x) + Number(width), Number(y) + Number(height / 9));
+	    ctx.closePath();
+	
+	    ctx.moveTo(Number(x), Number(y) + Number(height));
+	    ctx.lineTo(Number(x), Number(y) + Number(height) - Number(height / 9));
+	    ctx.closePath();
+	
+	    ctx.moveTo(Number(x), Number(y) + Number(height));
+	    ctx.lineTo(Number(x) + Number(width) / 6, Number(y) + Number(height));
+	
+	    ctx.moveTo(Number(x) + Number(width), Number(y) + Number(height));
+	    ctx.lineTo(Number(x) + Number(width) - (width / 6), Number(y) + Number(height));
+	
+	    ctx.moveTo(Number(x) + Number(width), Number(y) + Number(height));
+	    ctx.lineTo(Number(x) + Number(width), Number(y) + Number(height) - Number(height / 9));
+	    ctx.closePath();
+	
+	    ctx.stroke();
+	  }
+	  function drawRectc(x, y, w, h, color, isFill = true) {
+	      x *= iosScale;
+	      y *= iosScale;
+	      w *= iosScale;
+	      h *= iosScale;
+	  
+	      ctx.lineWidth = 1.6;
+	      ctx.beginPath();
+	      ctx.strokeStyle = color;
+	      ctx.fillStyle = color;
+	      ctx.globalAlpha = 0.6;
+	      if (isFill) {
+	          ctx.fillRect(x, y, w, h);
+	      } else {
+	          ctx.strokeRect(x, y, w, h);
+	      }
+	      ctx.closePath();
+	  }
+	  function drawRect(x, y, w, h, color, isFill = true) {
+	    x *= iosScale;
+	    y *= iosScale;
+	    w *= iosScale;
+	    h *= iosScale;
+	
+	    ctx.lineWidth = 1.3;
+	    ctx.beginPath();
+	    ctx.strokeStyle = color;
+	    ctx.fillStyle = color;
+	    ctx.globalAlpha = 0.5;
+	    if (isFill) {
+	      ctx.fillRect(x, y, w, h);
+	    } else {
+	      ctx.strokeRect(x, y, w, h);
+	    }
+	    ctx.closePath();
+	  }
+	  
+	      //绘制文字，文字内容，起点xy，文字大小，颜色，是否填充文字
+	  
+		function drawText(text, x, y, size, color, isFill = true) {
+		    x *= iosScale;
+		    y *= iosScale;
+		    size *= iosScale;
+		
+		    ctx.beginPath();
+		    ctx.globalAlpha = 1;
+		    ctx.lineWidth = 2;
+		    //ctx.textAlign = "left";
+		    ctx.fillStyle = color;
+		    ctx.strokeStyle = color;
+			ctx.font = size + `px ${currentFont}`;
+		    if (isFill) {
+		        ctx.fillText(text, x, y + size);
+		    } else {
+		        ctx.strokeText(text, x, y + size);
+		    }
+		    ctx.closePath();
+		}
+		function drawTextren(text, x, y, size, color, textAlign, isFill = true) {
+			x *= iosScale;
+			y *= iosScale;
+			size *= iosScale;
+		
+			ctx.beginPath();
+			ctx.globalAlpha = 1; //透明度
+			ctx.textAlign = textAlign; //文字对齐
+			ctx.fillStyle = color;
+			ctx.strokeStyle = color;
+			ctx.font = size + 'px' + fontFamily;
+			if (isFill) {
+				ctx.fillText(text, x, y + size);
+			} else {
+				ctx.strokeText(text, x, y + size);
+			}
+			ctx.closePath();
+		}
+		function drawTextb(text, x, y, size, color, isFill = true) {
+			  x *= iosScale;
+			  y *= iosScale;
+			  size *= iosScale;
+			
+			  ctx.beginPath();
+			  ctx.textAlign = "left";
+			  ctx.fillStyle = color;
+			  ctx.strokeStyle = color;
+			  ctx.globalAlpha = 1;
+			  ctx.lineWidth = 2;
+			  ctx.font = size + `px ${currentFont}`;
+			  if (isFill) {
+			    ctx.fillText(text, x, y + size);
+			  } else {
+			    ctx.strokeText(text, x, y + size);
+			  }
+			  ctx.closePath();
+		}
+		function drawTexta(text, x, y, size, color, isFill = true) {
+		  x *= iosScale;
+		  y *= iosScale;
+		
+		  size *= iosScale;
+		
+		  ctx.beginPath();
+		  ctx.textAlign = "center";
+		  ctx.fillStyle = color;
+		  ctx.strokeStyle = color;
+		  ctx.globalAlpha = 1;
+		  ctx.lineWidth = 2;
+		  ctx.font = size + `px ${currentFont}`;
+		  if (isFill) {
+		    ctx.fillText(text, x, y + size);
+		  } else {
+		    ctx.strokeText(text, x, y + size);
+		  }
+		  ctx.closePath();
+		}
+	
+		function drawCMark(x, y, radius, angle, cColor, dColor) {
+			x *= iosScale;
+			y *= iosScale;
+			radius *= iosScale;
+		 
+			var startAngle = (Math.PI / 180) * (-30 + angle);
+			var endAngle = (Math.PI / 180) * (30 + angle);
+		 
+			//圆形
+			ctx.beginPath();
+			ctx.fillStyle = cColor;
+			ctx.arc(x, y, radius, 0, 360, false);
+			ctx.fill();
+			ctx.closePath();
+		 
+			//箭头
+			ctx.beginPath();
+			ctx.fillStyle = dColor;
+			ctx.arc(x, y, radius + radius * 0.15, startAngle, endAngle, false);
+		 
+			var rx = x + (x + radius * 1.7 - x) * Math.cos(angle * Math.PI / 180) - (y - y) * Math.sin(angle * Math.PI / 180);
+			var ry = y + (x + radius * 1.7 - x) * Math.sin(angle * Math.PI / 180) + (y - y) * Math.cos(angle * Math.PI / 180);
+		 
+			ctx.lineTo(rx, ry);
+			ctx.fill();
+			ctx.closePath();
+		}
+	
+	
+	    
+	    	function drawCircle(x, y, r, color, isFill = true) {
+			x *= iosScale;
+			y *= iosScale;
+			r *= iosScale;
+	
+			ctx.beginPath();
+			ctx.strokeStyle = color;
+			ctx.fillStyle = color;
+			ctx.arc(x, y, r, 0, 2 * Math.PI);
+			ctx.globalAlpha = 0.5;
+	
+			if (isFill) {
+				ctx.fill();
+			} else {
+				ctx.stroke();
+			}
+			ctx.closePath();
+		}
+	
+	    function drawText1(text, x, y, size, color, isFill = true) {
+	        x *= iosScale;
+	        y *= iosScale;
+	
+	        size *= iosScale;
+	
+	        ctx.beginPath();
+	        ctx.textAlign = "center";
+	        ctx.fillStyle = color;
+	        ctx.strokeStyle = color;
+	        ctx.globalAlpha = 1;
+	        ctx.lineWidth = 2;
+	        ctx.font = size + 'px Arial';
+	        if (isFill) {
+	            ctx.fillText(text, x, y + size);
+	        } else {
+	            ctx.strokeText(text, x, y + size);
+	        }
+	        ctx.closePath();
+	    }
+	    
+	  function drawText7(text, x, y, size, color, isFill = true) {
+	        x *= iosScale;
+	        y *= iosScale;
+	
+	        size *= iosScale;
+	
+	        ctx.beginPath();
+	        ctx.textAlign = "center";
+	        ctx.fillStyle = color;
+	        ctx.strokeStyle = color;
+	        ctx.globalAlpha = 1;
+	        ctx.lineWidth = 2;
+	        ctx.font = size + 'px huizhiyong';
+	        if (isFill) {
+	            ctx.fillText(text, x, y + size);
+	        } else {
+	            ctx.strokeText(text, x, y + size);
+	        }
+	        ctx.closePath();
+	    }
+	
+	    
+	    function drawRectangle(x, y, w, h, color, isFill = true) {
+	    x *= iosScale;
+	    y *= iosScale;
+	    w *= iosScale;
+	    h *= iosScale;
+	
+	    ctx.beginPath();
+	
+	    ctx.fillStyle = color;
+	    ctx.globalAlpha = 1;
+	    ctx.fillRect(x, y, w, h,);
+	
+	    ctx.closePath();
+	  }
+	
+	function drawRectangle1(x, y, w, h, color, isFill = true) {
+	    x *= iosScale;
+	    y *= iosScale;
+	    w *= iosScale;
+	    h *= iosScale;
+	
+	    ctx.beginPath();
+	    ctx.strokeStyle = color;
+	    ctx.fillStyle = color;
+	    ctx.globalAlpha = 0.4;
+	    ctx.fillRect(x, y, w, h);
+	    ctx.closePath();
+	  }
+	  
+	  function drawRectangle2(x, y, w, h, color, isFill = true) {
+	    x *= iosScale;
+	    y *= iosScale;
+	    w *= iosScale;
+	    h *= iosScale;
+	
+	    ctx.beginPath();
+	
+	    ctx.fillStyle = color;
+	    ctx.globalAlpha = 1;
+	    ctx.fillRect(x, y, w, h,);
+	
+	    ctx.closePath();
+	  }
+	
+	        function drawyuan(x, y, r, color, isFill = true) {
+	            x *= iosScale;
+	            y *= iosScale;
+	            r *= iosScale;
+	
+	            ctx.beginPath();
+	            ctx.globalAlpha = 1;
+	            ctx.lineWidth = 1;
+	            ctx.strokeStyle = color;
+	            ctx.fillStyle = color;
+	            ctx.arc(x, y, r, 0, 2 * Math.PI);
+	            ctx.stroke();
+	            ctx.closePath();
+	        }
+	  
+	//绘制圆形 起点xy，圆形弧度，大小，颜色，线宽，是否填充（简洁风格血条、雷达、背敌）
+	function drawCircular(x, y, num, size, color, lineWidth, isFill = true) {
+		x *= iosScale;
+		y *= iosScale;
+		size *= iosScale;
+	
+		if (num === 100) num = 1;
+		else if (num > 0) num = 1 - num / 100;
+		const d2a = n => n * Math.PI / 180;
+	
+		ctx.beginPath();
+		ctx.lineWidth = lineWidth;
+		ctx.arc(x, y, size, d2a(num * 360 - 90), d2a(-90), false);
+		if (isFill) {
+			ctx.fillStyle = color;
+			ctx.fill();
+		} else {
+			ctx.strokeStyle = color;
+			ctx.stroke();
+		}
+		ctx.closePath();
+	}
+	  
+	  function drawRoundRect(x, y, w, h, r, color, isFill = true) {
+	    x *= iosScale;
+	    y *= iosScale;
+	    w *= iosScale;
+	    h *= iosScale;
+	    r *= iosScale;
+	
+	    ctx.beginPath();
+	    ctx.strokeStyle = color;
+	    ctx.fillStyle = color;
+	    ctx.globalAlpha = 0.8;
+	    if (w < 2 * r) r = w / 2;
+	    if (h < 2 * r) r = h / 2;
+	    ctx.beginPath();
+	    ctx.moveTo(x + r, y);
+	    ctx.arcTo(x + w, y, x + w, y + h, r);
+	    ctx.arcTo(x + w, y + h, x, y + h, r);
+	    ctx.arcTo(x, y + h, x, y, r);
+	    ctx.arcTo(x, y, x + w, y, r);
+	    if (isFill) {
+	      ctx.fill();
+	    } else {
+	      ctx.stroke();
+	    }
+	    ctx.closePath();
+	  }
+	     function drawRoundRect2(x, y, w, h, r, color, isFill = true) {
+	         x *= iosScale;
+	         y *= iosScale;
+	         w *= iosScale;
+	         h *= iosScale;
+	         r *= iosScale;
+	     
+	         ctx.beginPath();
+	         ctx.globalAlpha = 1;
+	         ctx.lineWidth = 1;
+	         ctx.strokeStyle = color;
+	         ctx.fillStyle = color;
+	         if (w < 2 * r) r = w / 2;
+	         if (h < 2 * r) r = h / 2;
+	         ctx.beginPath();
+	         ctx.moveTo(x + r, y);
+	         ctx.arcTo(x + w, y, x + w, y + h, r);
+	         ctx.arcTo(x + w, y + h, x, y + h, r);
+	         ctx.arcTo(x, y + h, x, y, r);
+	         ctx.arcTo(x, y, x + w, y, r);
+	         if (isFill) {
+	             ctx.fill();
+	         } else {
+	             ctx.stroke();
+	         }
+	         ctx.closePath();
+	     }
+		 function drawTexttime(text, x, y, size, color, isFill = true) {
+		   x *= iosScale;
+		   y *= iosScale;
+		 
+		   size *= iosScale;
+		 
+		   ctx.beginPath();
+		   ctx.textAlign = "center";
+		   ctx.fillStyle = color;
+		   ctx.strokeStyle = color;
+		   ctx.globalAlpha = 1;
+		   ctx.lineWidth = 2;
+		   ctx.font = size + 'px jiemianyong';
+		   if (isFill) {
+		     ctx.fillText(text, x, y + size);
+		   } else {
+		     ctx.strokeText(text, x, y + size);
+		   }
+		   ctx.closePath();
+		 }
+	    function circleImgTwo(img, x, y, w, h) {
+	        x *= iosScale;
+	        y *= iosScale;
+	        w *= iosScale;
+	        h *= iosScale;
+	        ctx.globalAlpha = 1;
+	        ctx.drawImage(img, x, y, w, h);
+	    }
+	    
+	//绘制文字，文字内容，起点xy，文字大小，文字对齐，颜色，是否填充文字
+	
+	    // ********************* 游戏相关 *********************
+		function changeFont(font) {
+		    currentFont = font;  // 更新当前字体
+		    drawText();  // 重新绘制文本
+		}
+	    function Coordinateto2D(worldPos, camViewInfo, tempMatrix) {
+	        var zb1 = {
+	            X: worldPos.X,
+	            Y: worldPos.Y,
+	            Z: worldPos.Z + 80.0
+	        }
+	        var zb2 = {
+	            X: worldPos.X,
+	            Y: worldPos.Y,
+	            Z: worldPos.Z - 80.0
+	        }
+	        var fkzb1 = world2Screen(zb1, camViewInfo, tempMatrix);
+	        var fkzb2 = world2Screen(zb2, camViewInfo, tempMatrix);
+	        var fk = {
+	            X: fkzb1.X,
+	            Y: fkzb1.Y,
+	            G: fkzb2.Y - fkzb1.Y,
+	            K: (fkzb2.Y - fkzb1.Y) / 2,
+	        }
+	        return fk;
+	    }
+	
+	    function get3DDis(XYZ, camViewInfo) {
+	        var distX = (XYZ.X - camViewInfo.Location.X) / 100;
+	        var distY = (XYZ.Y - camViewInfo.Location.Y) / 100;
+	        var distance = (distX * distX) + (distY * distY);
+	        var distZ = (XYZ.Z - camViewInfo.Location.Z) / 100;
+	        distance = Math.ceil(Math.sqrt((distZ * distZ) + distance));
+	        return distance;
+	    }
+	
+	    function getWorldXYZ(actor) {
+	        var rootComponent = readLong(actor + offset.zuobiaopoint);
+	        var worldPos = {
+	            X: readFloat(rootComponent + offset.coordinate),
+	            Y: readFloat(rootComponent + offset.coordinate + 4),
+	            Z: readFloat(rootComponent + offset.coordinate + 4 + 4)
+	        }
+	        return worldPos;
+	    }
+	
+	    function getName(actor) {
+	        var nameAddr = readLong(actor + offset.name);
+	        name = nameAddr.toString(16);
+	        if (!isNull(nameAddr)) {
+	            var name = "";
+	            for (var s = 0; s < 14; s++) {
+	                var after = Number(h5gg.getValue(nameAddr + s * 2, "U8")).toString(16).padStart(2, '0');
+	                var before = Number(h5gg.getValue(nameAddr + s * 2 + 1, "U8")).toString(16).padStart(2, '0');
+	                var charCode = before + after;
+	                if (charCode == "0000") break;
+	                name += String.fromCharCode(parseInt(charCode, 16));
+	            }
+	        }
+	        return name;
+	    }
+	    // ********************* 内存相关 *********************
+	    function readInt(addr) {
+	        return Number(h5gg.getValue(addr, "I32"));
+	    }
+	
+	    function readLong(addr) {
+	        return Number(h5gg.getValue(addr, "I64"));
+	    }
+	
+	    function readFloat(addr) {
+	        return Number(h5gg.getValue(addr, "F32"));
+	    }
+	
+	    function isNull(addr) {
+	        return (addr < 0x100000000 || addr > 0x300000000);
+	    }
+	    // ********************* UE4相关 *********************
+	    function RotatorToMatrix(rotation) {
+	        var radPitch = rotation.Pitch * (Math.PI / 180.0);
+	        var radYaw = rotation.Yaw * (Math.PI / 180.0);
+	        var radRoll = rotation.Roll * (Math.PI / 180.0);
+	
+	        var SP = Math.sin(radPitch);
+	        var CP = Math.cos(radPitch);
+	        var SY = Math.sin(radYaw);
+	        var CY = Math.cos(radYaw);
+	        var SR = Math.sin(radRoll);
+	        var CR = Math.cos(radRoll);
+	
+	        var matrix = new Array(16).fill(0);
+	
+	        matrix[0] = (CP * CY);
+	        matrix[1] = (CP * SY);
+	        matrix[2] = (SP);
+	        matrix[3] = 0;
+	
+	        matrix[4] = (SR * SP * CY - CR * SY);
+	        matrix[5] = (SR * SP * SY + CR * CY);
+	        matrix[6] = (-SR * CP);
+	        matrix[7] = 0;
+	
+	        matrix[8] = (-(CR * SP * CY + SR * SY));
+	        matrix[9] = (CY * SR - CR * SP * SY);
+	        matrix[10] = (CR * CP);
+	        matrix[11] = 0;
+	
+	        matrix[12] = 0;
+	        matrix[13] = 0;
+	        matrix[14] = 0;
+	        matrix[15] = 1;
+	
+	        return matrix;
+	    }
+	
+	    function world2Screen(worldLocation, camViewInfo, tempMatrix) {
+	
+	        var vAxisX = {
+	            X: tempMatrix[0],
+	            Y: tempMatrix[1],
+	            Z: tempMatrix[2]
+	        };
+	        var vAxisY = {
+	            X: tempMatrix[4],
+	            Y: tempMatrix[5],
+	            Z: tempMatrix[6]
+	        };
+	        var vAxisZ = {
+	            X: tempMatrix[8],
+	            Y: tempMatrix[9],
+	            Z: tempMatrix[10]
+	        };
+	
+	        var vDelta = {
+	            X: worldLocation.X - camViewInfo.Location.X,
+	            Y: worldLocation.Y - camViewInfo.Location.Y,
+	            Z: worldLocation.Z - camViewInfo.Location.Z
+	        };
+	
+	        var vTransformed = {
+	            X: vectorDot(vDelta, vAxisY),
+	            Y: vectorDot(vDelta, vAxisZ),
+	            Z: vectorDot(vDelta, vAxisX)
+	        };
+	
+	        if (vTransformed.Z < 1.0) {
+	            vTransformed.Z = 1.0;
+	        }
+	
+	        var fov = camViewInfo.FOV;
+	        var screenCenterX = (sWidth / 2.0);
+	        var screenCenterY = (sHeight / 2.0);
+	
+	        var re = {
+	            X: (screenCenterX + vTransformed.X * (screenCenterX / Math.tan(fov * (Math.PI / 360.0))) /
+	                vTransformed
+	                .Z),
+	            Y: (screenCenterY - vTransformed.Y * (screenCenterX / Math.tan(fov * (Math.PI / 360.0))) /
+	                vTransformed
+	                .Z)
+	        };
+	
+	        return re;
+	    }
+	
+	    function vectorDot(lhs, rhs) {
+	        return (((lhs.X * rhs.X) + (lhs.Y * rhs.Y)) + (lhs.Z * rhs.Z));
+	    }
+	 		cacheTimer = setInterval(function() {
+	 			drawCache();
+	 		}, 3000); //一秒缓存一次
+	 
+	 		drawTimer = setInterval(function() {
+	 			if (app.isDraw == '1') {
+	 				//console.log("1");
+	 				shadowDraw();
+	 
+	 				//计算FPS
+	 				if (!window.fpscount) window.fpscount = 0;
+	 				if (!window.fpstime) window.fpstime = performance.now();
+	 				window.fpscount++;
+	 				if ((performance.now() - window.fpstime) > 2000) {
+	 					window.fps = window.fpscount;
+	 					window.fpstime = performance.now();
+	 					window.fpscount = 0;
+						const message99 = document.getElementById('getfps');
+						message99.textContent = 'FPS:' + window.fps;
+	 				}
+	 			} else {
+	 				clearCtx();
+	 			}
+	 		}, app.fps);
+	     //随机颜色 
+	     var colorStr1 = "";
+	     var randomArr = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 'a', 'b', 'c', 'd', 'e', 'f'];
+	     for (var i = 0; i < 6; i++) {
+	         colorStr1 += randomArr[Math.ceil(Math.random() * (15 - 0) + 0)];
+	     }
+	     var colorStr2 = "";
+	     var randomArr = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 'a', 'b', 'c', 'd', 'e', 'f'];
+	     for (var i = 0; i < 6; i++) {
+	         colorStr2 += randomArr[Math.ceil(Math.random() * (15 - 0) + 0)];
+	     }
+	     var colorStr3 = "";
+	     var randomArr = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 'a', 'b', 'c', 'd', 'e', 'f'];
+	     for (var i = 0; i < 6; i++) {
+	         colorStr3 += randomArr[Math.ceil(Math.random() * (15 - 0) + 0)];
+	     }
+	     var colorStr4 = "";
+	     var randomArr = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 'a', 'b', 'c', 'd', 'e', 'f'];
+	     for (var i = 0; i < 6; i++) {
+	         colorStr4 += randomArr[Math.ceil(Math.random() * (15 - 0) + 0)];
+	     }
+	     var colorStr5 = "";
+	     var randomArr = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 'a', 'b', 'c', 'd', 'e', 'f'];
+	     for (var i = 0; i < 6; i++) {
+	         colorStr5 += randomArr[Math.ceil(Math.random() * (15 - 0) + 0)];
+	     }
+	     var colorStr6 = "";
+	     var randomArr = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 'a', 'b', 'c', 'd', 'e', 'f'];
+	     for (var i = 0; i < 6; i++) {
+	         colorStr6 += randomArr[Math.ceil(Math.random() * (15 - 0) + 0)];
+	     }
+	     var colorStr7 = "";
+	     var randomArr = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 'a', 'b', 'c', 'd', 'e', 'f'];
+	     for (var i = 0; i < 6; i++) {
+	         colorStr7 += randomArr[Math.ceil(Math.random() * (15 - 0) + 0)];
+	     }
+	     var colorStr8 = "";
+	     var randomArr = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 'a', 'b', 'c', 'd', 'e', 'f'];
+	     for (var i = 0; i < 6; i++) {
+	         colorStr8 += randomArr[Math.ceil(Math.random() * (15 - 0) + 0)];
+	     }
+	     var colorStr9 = "";
+	     var randomArr = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 'a', 'b', 'c', 'd', 'e', 'f'];
+	     for (var i = 0; i < 6; i++) {
+	         colorStr9 += randomArr[Math.ceil(Math.random() * (15 - 0) + 0)];
+	     }
+	     var colorStr10 = "";
+	     var randomArr = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 'a', 'b', 'c', 'd', 'e', 'f'];
+	     for (var i = 0; i < 6; i++) {
+	         colorStr10 += randomArr[Math.ceil(Math.random() * (15 - 0) + 0)];
+	     }
+	     var colorStr11 = "";
+	     var randomArr = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 'a', 'b', 'c', 'd', 'e', 'f'];
+	     for (var i = 0; i < 6; i++) {
+	         colorStr11 += randomArr[Math.ceil(Math.random() * (15 - 0) + 0)];
+	     }
+	     var colorStr12 = "";
+	     var randomArr = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 'a', 'b', 'c', 'd', 'e', 'f'];
+	     for (var i = 0; i < 6; i++) {
+	         colorStr12 += randomArr[Math.ceil(Math.random() * (15 - 0) + 0)];
+	     }
+	     var colorStr13 = "";
+	     var randomArr = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 'a', 'b', 'c', 'd', 'e', 'f'];
+	     for (var i = 0; i < 6; i++) {
+	         colorStr13 += randomArr[Math.ceil(Math.random() * (15 - 0) + 0)];
+	     }
+	     var colorStr14 = "";
+	     var randomArr = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 'a', 'b', 'c', 'd', 'e', 'f'];
+	     for (var i = 0; i < 6; i++) {
+	         colorStr14 += randomArr[Math.ceil(Math.random() * (15 - 0) + 0)];
+	     }
+	     var colorStr15 = "";
+	     var randomArr = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 'a', 'b', 'c', 'd', 'e', 'f'];
+	     for (var i = 0; i < 6; i++) {
+	         colorStr15 += randomArr[Math.ceil(Math.random() * (15 - 0) + 0)];
+	     }
+	     var colorStr16 = "";
+	     var randomArr = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 'a', 'b', 'c', 'd', 'e', 'f'];
+	     for (var i = 0; i < 6; i++) {
+	         colorStr16 += randomArr[Math.ceil(Math.random() * (15 - 0) + 0)];
+	     }
+	     var colorStr17 = "";
+	     var randomArr = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 'a', 'b', 'c', 'd', 'e', 'f'];
+	     for (var i = 0; i < 6; i++) {
+	         colorStr17 += randomArr[Math.ceil(Math.random() * (15 - 0) + 0)];
+	     }
+	     var colorStr18 = "";
+	     var randomArr = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 'a', 'b', 'c', 'd', 'e', 'f'];
+	     for (var i = 0; i < 6; i++) {
+	         colorStr18 += randomArr[Math.ceil(Math.random() * (15 - 0) + 0)];
+	     }
+	     var colorStr19 = "";
+	     var randomArr = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 'a', 'b', 'c', 'd', 'e', 'f'];
+	     for (var i = 0; i < 6; i++) {
+	         colorStr19 += randomArr[Math.ceil(Math.random() * (15 - 0) + 0)];
+	     }
+	     var colorStr20 = "";
+	     var randomArr = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 'a', 'b', 'c', 'd', 'e', 'f'];
+	     for (var i = 0; i < 6; i++) {
+	         colorStr20 += randomArr[Math.ceil(Math.random() * (15 - 0) + 0)];
+	     }
+	     var colorStr21 = "";
+	     var randomArr = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 'a', 'b', 'c', 'd', 'e', 'f'];
+	     for (var i = 0; i < 6; i++) {
+	         colorStr21 += randomArr[Math.ceil(Math.random() * (15 - 0) + 0)];
+	     }
+	     var colorStr22 = "";
+	     var randomArr = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 'a', 'b', 'c', 'd', 'e', 'f'];
+	     for (var i = 0; i < 6; i++) {
+	         colorStr22 += randomArr[Math.ceil(Math.random() * (15 - 0) + 0)];
+	     }
+	     var colorStr23 = "";
+	     var randomArr = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 'a', 'b', 'c', 'd', 'e', 'f'];
+	     for (var i = 0; i < 6; i++) {
+	         colorStr23 += randomArr[Math.ceil(Math.random() * (15 - 0) + 0)];
+	     }
+	     var colorStr24 = "";
+	     var randomArr = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 'a', 'b', 'c', 'd', 'e', 'f'];
+	     for (var i = 0; i < 6; i++) {
+	         colorStr24 += randomArr[Math.ceil(Math.random() * (15 - 0) + 0)];
+	     }
+	     var colorStr25 = "";
+	     var randomArr = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 'a', 'b', 'c', 'd', 'e', 'f'];
+	     for (var i = 0; i < 6; i++) {
+	         colorStr25 += randomArr[Math.ceil(Math.random() * (15 - 0) + 0)];
+	     }
+	     var colorStr26 = "";
+	     var randomArr = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 'a', 'b', 'c', 'd', 'e', 'f'];
+	     for (var i = 0; i < 6; i++) {
+	         colorStr26 += randomArr[Math.ceil(Math.random() * (15 - 0) + 0)];
+	     }
+	     var colorStr27 = "";
+	     var randomArr = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 'a', 'b', 'c', 'd', 'e', 'f'];
+	     for (var i = 0; i < 6; i++) {
+	         colorStr27 += randomArr[Math.ceil(Math.random() * (15 - 0) + 0)];
+	     }
+	     var colorStr28 = "";
+	     var randomArr = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 'a', 'b', 'c', 'd', 'e', 'f'];
+	     for (var i = 0; i < 6; i++) {
+	         colorStr28 += randomArr[Math.ceil(Math.random() * (15 - 0) + 0)];
+	     }
+	     var colorStr29 = "";
+	     var randomArr = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 'a', 'b', 'c', 'd', 'e', 'f'];
+	     for (var i = 0; i < 6; i++) {
+	         colorStr29 += randomArr[Math.ceil(Math.random() * (15 - 0) + 0)];
+	     }
+	     var colorStr30 = "";
+	     var randomArr = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 'a', 'b', 'c', 'd', 'e', 'f'];
+	     for (var i = 0; i < 6; i++) {
+	         colorStr30 += randomArr[Math.ceil(Math.random() * (15 - 0) + 0)];
+	     }
+	     var colorStr31 = "";
+	     var randomArr = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 'a', 'b', 'c', 'd', 'e', 'f'];
+	     for (var i = 0; i < 6; i++) {
+	         colorStr31 += randomArr[Math.ceil(Math.random() * (15 - 0) + 0)];
+	     }
+	     var colorStr32 = "";
+	     var randomArr = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 'a', 'b', 'c', 'd', 'e', 'f'];
+	     for (var i = 0; i < 6; i++) {
+	         colorStr32 += randomArr[Math.ceil(Math.random() * (15 - 0) + 0)];
+	     }
+	     var colorStr33 = "";
+	     var randomArr = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 'a', 'b', 'c', 'd', 'e', 'f'];
+	     for (var i = 0; i < 6; i++) {
+	         colorStr33 += randomArr[Math.ceil(Math.random() * (15 - 0) + 0)];
+	     }
+	     var colorStr34 = "";
+	     var randomArr = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 'a', 'b', 'c', 'd', 'e', 'f'];
+	     for (var i = 0; i < 6; i++) {
+	         colorStr34 += randomArr[Math.ceil(Math.random() * (15 - 0) + 0)];
+	     }
+	     var colorStr35 = "";
+	     var randomArr = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 'a', 'b', 'c', 'd', 'e', 'f'];
+	     for (var i = 0; i < 6; i++) {
+	         colorStr35 += randomArr[Math.ceil(Math.random() * (15 - 0) + 0)];
+	     }
+	     var colorStr36 = "";
+	     var randomArr = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 'a', 'b', 'c', 'd', 'e', 'f'];
+	     for (var i = 0; i < 6; i++) {
+	         colorStr36 += randomArr[Math.ceil(Math.random() * (15 - 0) + 0)];
+	     }
+	     var colorStr37 = "";
+	     var randomArr = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 'a', 'b', 'c', 'd', 'e', 'f'];
+	     for (var i = 0; i < 6; i++) {
+	         colorStr37 += randomArr[Math.ceil(Math.random() * (15 - 0) + 0)];
+	     }
+	     var colorStr38 = "";
+	     var randomArr = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 'a', 'b', 'c', 'd', 'e', 'f'];
+	     for (var i = 0; i < 6; i++) {
+	         colorStr38 += randomArr[Math.ceil(Math.random() * (15 - 0) + 0)];
+	     }
+	     var colorStr39 = "";
+	     var randomArr = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 'a', 'b', 'c', 'd', 'e', 'f'];
+	     for (var i = 0; i < 6; i++) {
+	         colorStr39 += randomArr[Math.ceil(Math.random() * (15 - 0) + 0)];
+	     }
+	     var colorStr40 = "";
+	     var randomArr = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 'a', 'b', 'c', 'd', 'e', 'f'];
+	     for (var i = 0; i < 6; i++) {
+	         colorStr40 += randomArr[Math.ceil(Math.random() * (15 - 0) + 0)];
+	     }
+	     var colorStr41 = "";
+	     var randomArr = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 'a', 'b', 'c', 'd', 'e', 'f'];
+	     for (var i = 0; i < 6; i++) {
+	         colorStr41 += randomArr[Math.ceil(Math.random() * (15 - 0) + 0)];
+	     }
+	     var colorStr42 = "";
+	     var randomArr = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 'a', 'b', 'c', 'd', 'e', 'f'];
+	     for (var i = 0; i < 6; i++) {
+	         colorStr42 += randomArr[Math.ceil(Math.random() * (15 - 0) + 0)];
+	     }
+	     var colorStr43 = "";
+	     var randomArr = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 'a', 'b', 'c', 'd', 'e', 'f'];
+	     for (var i = 0; i < 6; i++) {
+	         colorStr43 += randomArr[Math.ceil(Math.random() * (15 - 0) + 0)];
+	     }
+	     var colorStr44 = "";
+	     var randomArr = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 'a', 'b', 'c', 'd', 'e', 'f'];
+	     for (var i = 0; i < 6; i++) {
+	         colorStr44 += randomArr[Math.ceil(Math.random() * (15 - 0) + 0)];
+	     }
+	     var colorStr45 = "";
+	     var randomArr = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 'a', 'b', 'c', 'd', 'e', 'f'];
+	     for (var i = 0; i < 6; i++) {
+	         colorStr45 += randomArr[Math.ceil(Math.random() * (15 - 0) + 0)];
+	     }
+	     var colorStr46 = "";
+	     var randomArr = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 'a', 'b', 'c', 'd', 'e', 'f'];
+	     for (var i = 0; i < 6; i++) {
+	         colorStr46 += randomArr[Math.ceil(Math.random() * (15 - 0) + 0)];
+	     }
+	     var colorStr47 = "";
+	     var randomArr = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 'a', 'b', 'c', 'd', 'e', 'f'];
+	     for (var i = 0; i < 6; i++) {
+	         colorStr47 += randomArr[Math.ceil(Math.random() * (15 - 0) + 0)];
+	     }
+	 
+	     var colorStr48 = "";
+	     var randomArr = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 'a', 'b', 'c', 'd', 'e', 'f'];
+	     for (var i = 0; i < 6; i++) {
+	         colorStr48 += randomArr[Math.ceil(Math.random() * (15 - 0) + 0)];
+	     }
+	     var colorStr49 = "";
+	     var randomArr = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 'a', 'b', 'c', 'd', 'e', 'f'];
+	     for (var i = 0; i < 6; i++) {
+	         colorStr49 += randomArr[Math.ceil(Math.random() * (15 - 0) + 0)];
+	     }
+	     var colorStr50 = "";
+	     var randomArr = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 'a', 'b', 'c', 'd', 'e', 'f'];
+	     for (var i = 0; i < 6; i++) {
+	         colorStr50 += randomArr[Math.ceil(Math.random() * (15 - 0) + 0)];
+	     }
+	     var colorStr51 = "";
+	     var randomArr = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 'a', 'b', 'c', 'd', 'e', 'f'];
+	     for (var i = 0; i < 6; i++) {
+	         colorStr51 += randomArr[Math.ceil(Math.random() * (15 - 0) + 0)];
+	     }
+	     var colorStr52 = "";
+	     var randomArr = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 'a', 'b', 'c', 'd', 'e', 'f'];
+	     for (var i = 0; i < 6; i++) {
+	         colorStr52 += randomArr[Math.ceil(Math.random() * (15 - 0) + 0)];
+	     }
+	     var colorStr53 = "";
+	     var randomArr = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 'a', 'b', 'c', 'd', 'e', 'f'];
+	     for (var i = 0; i < 6; i++) {
+	         colorStr53 += randomArr[Math.ceil(Math.random() * (15 - 0) + 0)];
+	     }
+	     var colorStr54 = "";
+	     var randomArr = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 'a', 'b', 'c', 'd', 'e', 'f'];
+	     for (var i = 0; i < 6; i++) {
+	         colorStr54 += randomArr[Math.ceil(Math.random() * (15 - 0) + 0)];
+	     }
+	     var colorStr55 = "";
+	     var randomArr = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 'a', 'b', 'c', 'd', 'e', 'f'];
+	     for (var i = 0; i < 6; i++) {
+	         colorStr55 += randomArr[Math.ceil(Math.random() * (15 - 0) + 0)];
+	     }
+	     var colorStr56 = "";
+	     var randomArr = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 'a', 'b', 'c', 'd', 'e', 'f'];
+	     for (var i = 0; i < 6; i++) {
+	         colorStr56 += randomArr[Math.ceil(Math.random() * (15 - 0) + 0)];
+	     }
+	     var colorStr57 = "";
+	     var randomArr = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 'a', 'b', 'c', 'd', 'e', 'f'];
+	     for (var i = 0; i < 6; i++) {
+	         colorStr57 += randomArr[Math.ceil(Math.random() * (15 - 0) + 0)];
+	     }
+	     var colorStr58 = "";
+	     var randomArr = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 'a', 'b', 'c', 'd', 'e', 'f'];
+	     for (var i = 0; i < 6; i++) {
+	         colorStr58 += randomArr[Math.ceil(Math.random() * (15 - 0) + 0)];
+	     }
+	     var colorStr59 = "";
+	     var randomArr = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 'a', 'b', 'c', 'd', 'e', 'f'];
+	     for (var i = 0; i < 6; i++) {
+	         colorStr59 += randomArr[Math.ceil(Math.random() * (15 - 0) + 0)];
+	     }
+	     var colorStr60 = "";
+	     var randomArr = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 'a', 'b', 'c', 'd', 'e', 'f'];
+	     for (var i = 0; i < 6; i++) {
+	         colorStr60 += randomArr[Math.ceil(Math.random() * (15 - 0) + 0)];
+	     }
+	     var colorStr61 = "";
+	     var randomArr = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 'a', 'b', 'c', 'd', 'e', 'f'];
+	     for (var i = 0; i < 6; i++) {
+	         colorStr61 += randomArr[Math.ceil(Math.random() * (15 - 0) + 0)];
+	     }
+	     var colorStr62 = "";
+	     var randomArr = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 'a', 'b', 'c', 'd', 'e', 'f'];
+	     for (var i = 0; i < 6; i++) {
+	         colorStr62 += randomArr[Math.ceil(Math.random() * (15 - 0) + 0)];
+	     }
+	     var colorStr63 = "";
+	     var randomArr = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 'a', 'b', 'c', 'd', 'e', 'f'];
+	     for (var i = 0; i < 6; i++) {
+	         colorStr63 += randomArr[Math.ceil(Math.random() * (15 - 0) + 0)];
+	     }
+	     var colorStr64 = "";
+	     var randomArr = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 'a', 'b', 'c', 'd', 'e', 'f'];
+	     for (var i = 0; i < 6; i++) {
+	         colorStr64 += randomArr[Math.ceil(Math.random() * (15 - 0) + 0)];
+	     }
+	     var colorStr65 = "";
+	     var randomArr = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 'a', 'b', 'c', 'd', 'e', 'f'];
+	     for (var i = 0; i < 6; i++) {
+	         colorStr65 += randomArr[Math.ceil(Math.random() * (15 - 0) + 0)];
+	     }
+	     var colorStr66 = "";
+	     var randomArr = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 'a', 'b', 'c', 'd', 'e', 'f'];
+	     for (var i = 0; i < 6; i++) {
+	         colorStr66 += randomArr[Math.ceil(Math.random() * (15 - 0) + 0)];
+	     }
+	     var colorStr67 = "";
+	     var randomArr = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 'a', 'b', 'c', 'd', 'e', 'f'];
+	     for (var i = 0; i < 6; i++) {
+	         colorStr67 += randomArr[Math.ceil(Math.random() * (15 - 0) + 0)];
+	     }
+	     var colorStr68 = "";
+	     var randomArr = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 'a', 'b', 'c', 'd', 'e', 'f'];
+	     for (var i = 0; i < 6; i++) {
+	         colorStr68 += randomArr[Math.ceil(Math.random() * (15 - 0) + 0)];
+	     }
+	     var colorStr69 = "";
+	     var randomArr = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 'a', 'b', 'c', 'd', 'e', 'f'];
+	     for (var i = 0; i < 6; i++) {
+	         colorStr69 += randomArr[Math.ceil(Math.random() * (15 - 0) + 0)];
+	     }
+	     var colorStr70 = "";
+	     var randomArr = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 'a', 'b', 'c', 'd', 'e', 'f'];
+	     for (var i = 0; i < 6; i++) {
+	         colorStr70 += randomArr[Math.ceil(Math.random() * (15 - 0) + 0)];
+	     }
+	     var colorStr71 = "";
+	     var randomArr = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 'a', 'b', 'c', 'd', 'e', 'f'];
+	     for (var i = 0; i < 6; i++) {
+	         colorStr71 += randomArr[Math.ceil(Math.random() * (15 - 0) + 0)];
+	     }
+	     var colorStr72 = "";
+	     var randomArr = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 'a', 'b', 'c', 'd', 'e', 'f'];
+	     for (var i = 0; i < 6; i++) {
+	         colorStr72 += randomArr[Math.ceil(Math.random() * (15 - 0) + 0)];
+	     }
+	     var colorStr73 = "";
+	     var randomArr = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 'a', 'b', 'c', 'd', 'e', 'f'];
+	     for (var i = 0; i < 6; i++) {
+	         colorStr73 += randomArr[Math.ceil(Math.random() * (15 - 0) + 0)];
+	     }
+	     var colorStr74 = "";
+	     var randomArr = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 'a', 'b', 'c', 'd', 'e', 'f'];
+	     for (var i = 0; i < 6; i++) {
+	         colorStr74 += randomArr[Math.ceil(Math.random() * (15 - 0) + 0)];
+	     }
+	     var colorStr75 = "";
+	     var randomArr = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 'a', 'b', 'c', 'd', 'e', 'f'];
+	     for (var i = 0; i < 6; i++) {
+	         colorStr75 += randomArr[Math.ceil(Math.random() * (15 - 0) + 0)];
+	     }
+	     var colorStr76 = "";
+	     var randomArr = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 'a', 'b', 'c', 'd', 'e', 'f'];
+	     for (var i = 0; i < 6; i++) {
+	         colorStr76 += randomArr[Math.ceil(Math.random() * (15 - 0) + 0)];
+	     }
+	     var colorStr77 = "";
+	     var randomArr = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 'a', 'b', 'c', 'd', 'e', 'f'];
+	     for (var i = 0; i < 6; i++) {
+	         colorStr77 += randomArr[Math.ceil(Math.random() * (15 - 0) + 0)];
+	     }
+	     var colorStr78 = "";
+	     var randomArr = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 'a', 'b', 'c', 'd', 'e', 'f'];
+	     for (var i = 0; i < 6; i++) {
+	         colorStr78 += randomArr[Math.ceil(Math.random() * (15 - 0) + 0)];
+	     }
+	     var colorStr79 = "";
+	     var randomArr = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 'a', 'b', 'c', 'd', 'e', 'f'];
+	     for (var i = 0; i < 6; i++) {
+	         colorStr79 += randomArr[Math.ceil(Math.random() * (15 - 0) + 0)];
+	     }
+	     var colorStr80 = "";
+	     var randomArr = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 'a', 'b', 'c', 'd', 'e', 'f'];
+	     for (var i = 0; i < 6; i++) {
+	         colorStr80 += randomArr[Math.ceil(Math.random() * (15 - 0) + 0)];
+	     }
+	     var colorStr81 = "";
+	     var randomArr = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 'a', 'b', 'c', 'd', 'e', 'f'];
+	     for (var i = 0; i < 6; i++) {
+	         colorStr81 += randomArr[Math.ceil(Math.random() * (15 - 0) + 0)];
+	     }
+	     var colorStr82 = "";
+	     var randomArr = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 'a', 'b', 'c', 'd', 'e', 'f'];
+	     for (var i = 0; i < 6; i++) {
+	         colorStr82 += randomArr[Math.ceil(Math.random() * (15 - 0) + 0)];
+	     }
+	     var colorStr83 = "";
+	     var randomArr = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 'a', 'b', 'c', 'd', 'e', 'f'];
+	     for (var i = 0; i < 6; i++) {
+	         colorStr83 += randomArr[Math.ceil(Math.random() * (15 - 0) + 0)];
+	     }
+	     var colorStr84 = "";
+	     var randomArr = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 'a', 'b', 'c', 'd', 'e', 'f'];
+	     for (var i = 0; i < 6; i++) {
+	         colorStr84 += randomArr[Math.ceil(Math.random() * (15 - 0) + 0)];
+	     }
+	     var colorStr85 = "";
+	     var randomArr = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 'a', 'b', 'c', 'd', 'e', 'f'];
+	     for (var i = 0; i < 6; i++) {
+	         colorStr85 += randomArr[Math.ceil(Math.random() * (15 - 0) + 0)];
+	     }
+	     var colorStr86 = "";
+	     var randomArr = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 'a', 'b', 'c', 'd', 'e', 'f'];
+	     for (var i = 0; i < 6; i++) {
+	         colorStr86 += randomArr[Math.ceil(Math.random() * (15 - 0) + 0)];
+	     }
+	     var colorStr87 = "";
+	     var randomArr = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 'a', 'b', 'c', 'd', 'e', 'f'];
+	     for (var i = 0; i < 6; i++) {
+	         colorStr87 += randomArr[Math.ceil(Math.random() * (15 - 0) + 0)];
+	     }
+	     var colorStr88 = "";
+	     var randomArr = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 'a', 'b', 'c', 'd', 'e', 'f'];
+	     for (var i = 0; i < 6; i++) {
+	         colorStr88 += randomArr[Math.ceil(Math.random() * (15 - 0) + 0)];
+	     }
+	     var colorStr89 = "";
+	     var randomArr = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 'a', 'b', 'c', 'd', 'e', 'f'];
+	     for (var i = 0; i < 6; i++) {
+	         colorStr89 += randomArr[Math.ceil(Math.random() * (15 - 0) + 0)];
+	     }
+	     var colorStr90 = "";
+	     var randomArr = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 'a', 'b', 'c', 'd', 'e', 'f'];
+	     for (var i = 0; i < 6; i++) {
+	         colorStr90 += randomArr[Math.ceil(Math.random() * (15 - 0) + 0)];
+	     }
+	     var colorStr91 = "";
+	     var randomArr = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 'a', 'b', 'c', 'd', 'e', 'f'];
+	     for (var i = 0; i < 6; i++) {
+	         colorStr91 += randomArr[Math.ceil(Math.random() * (15 - 0) + 0)];
+	     }
+	     var colorStr92 = "";
+	     var randomArr = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 'a', 'b', 'c', 'd', 'e', 'f'];
+	     for (var i = 0; i < 6; i++) {
+	         colorStr92 += randomArr[Math.ceil(Math.random() * (15 - 0) + 0)];
+	     }
+	     var colorStr93 = "";
+	     var randomArr = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 'a', 'b', 'c', 'd', 'e', 'f'];
+	     for (var i = 0; i < 6; i++) {
+	         colorStr93 += randomArr[Math.ceil(Math.random() * (15 - 0) + 0)];
+	     }
+	     var colorStr94 = "";
+	     var randomArr = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 'a', 'b', 'c', 'd', 'e', 'f'];
+	     for (var i = 0; i < 6; i++) {
+	         colorStr94 += randomArr[Math.ceil(Math.random() * (15 - 0) + 0)];
+	     }
+	     var colorStr95 = "";
+	     var randomArr = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 'a', 'b', 'c', 'd', 'e', 'f'];
+	     for (var i = 0; i < 6; i++) {
+	         colorStr95 += randomArr[Math.ceil(Math.random() * (15 - 0) + 0)];
+	     }
+	     var colorStr96 = "";
+	     var randomArr = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 'a', 'b', 'c', 'd', 'e', 'f'];
+	     for (var i = 0; i < 6; i++) {
+	         colorStr96 += randomArr[Math.ceil(Math.random() * (15 - 0) + 0)];
+	     }
+	     var colorStr97 = "";
+	     var randomArr = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 'a', 'b', 'c', 'd', 'e', 'f'];
+	     for (var i = 0; i < 6; i++) {
+	         colorStr97 += randomArr[Math.ceil(Math.random() * (15 - 0) + 0)];
+	     }
+	     var colorStr98 = "";
+	     var randomArr = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 'a', 'b', 'c', 'd', 'e', 'f'];
+	     for (var i = 0; i < 6; i++) {
+	         colorStr98 += randomArr[Math.ceil(Math.random() * (15 - 0) + 0)];
+	     }
+	     var colorStr99 = "";
+	     var randomArr = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 'a', 'b', 'c', 'd', 'e', 'f'];
+	     for (var i = 0; i < 6; i++) {
+	         colorStr99 += randomArr[Math.ceil(Math.random() * (15 - 0) + 0)];
+	     }
+	     var
+	         colorStr100 = "";
+	     var randomArr = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 'a', 'b', 'c', 'd', 'e', 'f'];
+	     for (var i = 0; i < 6; i++) {
+	         colorStr100 += randomArr[Math.ceil(Math.random() * (15 - 0) + 0)];
+	     }
+	
+</script>
+</html>
+
